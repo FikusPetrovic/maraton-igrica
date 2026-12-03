@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://beiwnnk26ml65"]
+
+[ext_resource type="Texture2D" uid="uid://cdwrlqa445ofx" path="res://Teksture/1000_F_740100282_p8nGoMa4vhdXixMOKSaMQTQUMrujTdBD-790565200.jpg" id="1_gis6x"]
+[ext_resource type="Script" uid="uid://d2wfhmvsf4xy1" path="res://Skripte/EnvironmentSegment.cs" id="2_hkb0x"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0da8"]
+albedo_texture = ExtResource("1_gis6x")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_fxdce"]
+material = SubResource("StandardMaterial3D_q0da8")
+
+[node name="Segment" type="MeshInstance3D" unique_id=297355064]
+transform = Transform3D(-3.496911e-07, 0, -5, 0, 1, 0, 8, 0, -2.1855695e-07, 0, 0, 0)
+mesh = SubResource("PlaneMesh_fxdce")
+script = ExtResource("2_hkb0x")

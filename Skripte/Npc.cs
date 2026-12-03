@@ -1,0 +1,90 @@
+using Godot;
+using System;
+
+public partial class Npc : CharacterBody3D
+{
+	private float strafeSpeed = 7.0f;
+	public float ownSpeed = 0f;
+    public float targetOwnSpeed = 1f;
+	private float acceleration = 1.25f;
+    public int widthOfLane = 7;
+
+    private Vector3 direction;
+    private Timer ChangeDirectionTimer;
+
+
+	private Player player;
+	private float localSpeed;
+	Random r;
+
+    public override void _Ready()
+    {
+        r = new Random();
+        ChangeDirectionTimer = FindChild("Timer") as Timer;
+        player = GetParent().GetParent().FindChild("Player") as Player;
+
+        player.GlobalSpeedChanged += GlobalSpeedChange;
+		ChangeDirectionTimer.WaitTime = r.NextDouble() / 2 + 0.25;
+        ChangeDirectionTimer.Timeout += ChangeDir;
+
+		IzracunajTargetOwnSpeed();
+		GlobalSpeedChange(player.globalSpeed);
+		ChangeDir();
+
+		//i have three variables for my npc movement: globalSpeed (the speed of the player), ownSpeed(constant, speed of npc), localSpeed(total speed of npc with those two combined)
+		//the npc should be moving negatively while players speed is 5(max) but positively while its 1(min). tell me how i should set up those values
+    }
+
+	public void IzracunajTargetOwnSpeed()
+	{
+		targetOwnSpeed = (float)(1 + r.NextDouble() * 4);
+
+    }
+
+	private void GlobalSpeedChange(float newSpeed)
+	{
+		localSpeed = (ownSpeed - newSpeed)*3; /////UYGH
+	}
+
+	public void ChangeDir()
+	{
+		int randomValue = r.Next(6);
+		if (randomValue == 0 && Position.Z < widthOfLane)
+		{
+			direction = new Vector3(1, 0, 0.15f);
+		}
+        else if (randomValue == 1 && Position.Z > -widthOfLane)
+        {
+            direction = new Vector3(1, 0, -0.15f);
+        }
+		else
+		{
+            direction = new Vector3(1, 0, 0);
+        }
+    }
+
+	public void CrashIntoPlayer()
+	{
+		ownSpeed = 0;
+	}
+
+    public override void _PhysicsProcess(double delta)
+	{
+		if (ownSpeed != targetOwnSpeed)
+		{
+            ownSpeed = Math.Clamp(ownSpeed + (float)delta * acceleration, 0, targetOwnSpeed);
+        }
+
+		Vector3 velocity = Velocity;
+
+		velocity.X = direction.X * localSpeed;
+		velocity.Z = direction.Z * strafeSpeed;
+
+
+		Velocity = velocity;
+		MoveAndSlide();
+
+		if (Position.X < -35 || Position.X > 51) //ubij kad ode van ekrana
+			QueueFree();
+	}
+}
