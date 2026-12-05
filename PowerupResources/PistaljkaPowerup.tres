@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="Pistaljka" format=3 uid="uid://dyurf5kritvdf"]
+
+[ext_resource type="Script" uid="uid://dbqp4qvh62jkf" path="res://Skripte/Power ups/Pistaljka.cs" id="1_0jlfv"]
+
+[resource]
+script = ExtResource("1_0jlfv")
+DisplayName = "Pistaljka"
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"

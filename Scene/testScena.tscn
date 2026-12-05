@@ -6,6 +6,9 @@
 [ext_resource type="Script" uid="uid://bgq518ffub1oi" path="res://Skripte/Environment.cs" id="4_w347q"]
 [ext_resource type="PackedScene" uid="uid://beiwnnk26ml65" path="res://Scene/placeholderSegment.tscn" id="5_k4uj8"]
 [ext_resource type="Script" uid="uid://csyetrwqtalxl" path="res://Skripte/MobileControls.cs" id="6_w347q"]
+[ext_resource type="Script" uid="uid://cwh8kj28a0dle" path="res://Skripte/DraftButton.cs" id="7_6qglr"]
+[ext_resource type="Script" uid="uid://bj4sxmojwh6yy" path="res://Skripte/PowerupDraft.cs" id="7_svmyc"]
+[ext_resource type="Script" uid="uid://dbqp4qvh62jkf" path="res://Skripte/Power ups/Pistaljka.cs" id="8_bh7xs"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q0da8"]
 size = Vector3(1, 1, 15)
@@ -58,6 +61,45 @@ _data = {
 &"Fade": SubResource("Animation_w347q"),
 &"RESET": SubResource("Animation_6qglr")
 }
+
+[sub_resource type="Resource" id="Resource_g1li3"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="Resource" id="Resource_svmyc"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka2"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="Resource" id="Resource_bh7xs"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka3"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="Resource" id="Resource_5g16c"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka4"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="Resource" id="Resource_b2frj"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka5"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="Resource" id="Resource_y1uom"]
+script = ExtResource("8_bh7xs")
+DisplayName = "Pistaljka6"
+maxLevel = 2
+metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
+
+[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
+font_size = 57
 
 [node name="Node3D" type="Node3D" unique_id=1154200970]
 
@@ -141,6 +183,67 @@ horizontal_alignment = 1
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="KmSplashtext" unique_id=1893701566]
 libraries/ = SubResource("AnimationLibrary_5e6iq")
+
+[node name="PowerupDraft" type="Control" parent="." unique_id=1493820010]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("7_svmyc")
+preloadedPowerUps = [SubResource("Resource_g1li3"), SubResource("Resource_svmyc"), SubResource("Resource_bh7xs"), SubResource("Resource_5g16c"), SubResource("Resource_b2frj"), SubResource("Resource_y1uom")]
+
+[node name="ColorRect" type="ColorRect" parent="PowerupDraft" unique_id=681996995]
+z_index = 1
+layout_mode = 0
+offset_right = 1929.0
+offset_bottom = 1082.0
+color = Color(0, 0, 0, 0.19215687)
+
+[node name="1" type="Button" parent="PowerupDraft" unique_id=1059376576]
+z_index = 2
+layout_mode = 0
+offset_left = 552.0
+offset_top = 224.0
+offset_right = 1268.0
+offset_bottom = 350.0
+script = ExtResource("7_6qglr")
+
+[node name="2" type="Button" parent="PowerupDraft" unique_id=2130314032]
+z_index = 2
+layout_mode = 0
+offset_left = 556.0
+offset_top = 378.0
+offset_right = 1272.0
+offset_bottom = 521.0
+script = ExtResource("7_6qglr")
+
+[node name="3" type="Button" parent="PowerupDraft" unique_id=427308821]
+z_index = 2
+layout_mode = 0
+offset_left = 557.0
+offset_top = 561.0
+offset_right = 1273.0
+offset_bottom = 711.0
+script = ExtResource("7_6qglr")
+
+[node name="4" type="Button" parent="PowerupDraft" unique_id=2074404224]
+z_index = 2
+layout_mode = 0
+offset_left = 560.0
+offset_top = 753.0
+offset_right = 1276.0
+offset_bottom = 896.0
+script = ExtResource("7_6qglr")
+
+[node name="Label" type="Label" parent="PowerupDraft" unique_id=1263404184]
+z_index = 2
+layout_mode = 0
+offset_left = 656.0
+offset_top = 130.0
+offset_right = 1161.0
+offset_bottom = 306.0
+text = "IZABERI POWERUP"
+label_settings = SubResource("LabelSettings_8twhp")
 
 [connection signal="button_down" from="MobileControls/Button" to="MobileControls" method="LeftDown"]
 [connection signal="button_up" from="MobileControls/Button" to="MobileControls" method="LeftUp"]

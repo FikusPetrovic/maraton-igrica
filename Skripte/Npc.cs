@@ -6,7 +6,7 @@ public partial class Npc : CharacterBody3D
 	private float strafeSpeed = 7.0f;
 	public float ownSpeed = 0f;
     public float targetOwnSpeed = 1f;
-	private float acceleration = 1.25f;
+	private float acceleration = .5f;
     public int widthOfLane = 7;
 
     private Vector3 direction;
@@ -71,7 +71,12 @@ public partial class Npc : CharacterBody3D
     {
         ChangeDirectionTimer.WaitTime = .3;
         ChangeDirectionTimer.Start();
-        direction = new Vector3(1, 0, 1f * Math.Sign(Position.Z - player.Position.Z));
+		
+        direction = new Vector3(1, 0, 1f * Math.Sign(Position.Z - player.Position.Z) * (50- Position.X + player.Position.X)/40);
+		if (direction.Z == 0) {
+            direction = new Vector3(1, 0, 1f * (50 - Position.X + player.Position.X) / 40);
+        }
+
     }
 
 	public void CrashIntoPlayer()

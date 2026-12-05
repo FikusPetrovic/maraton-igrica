@@ -6,7 +6,7 @@ public partial class NpcSpawner : Node
 {
 	[Export] public PackedScene npcPrefab;
 	public static NpcSpawner Instance; //OPET SINGLETON
-	public int wantedNPCS = 30;
+	public int wantedNPCS = 20;
 	private Random r = new Random();
 	private Timer respawnTimer;
 
@@ -19,7 +19,9 @@ public partial class NpcSpawner : Node
 		respawnTimer.Timeout += TrySpawning;
 		PopulateAtStart();
         Instance = this;
-	}	
+        Player.instance.StopNPCS += StartStopAI;
+    }	
+
 
 	private void PopulateAtStart()
 	{
@@ -60,6 +62,11 @@ public partial class NpcSpawner : Node
         AddChild(npc);
         (npc as Npc).widthOfLane = widthOfLane;
         (npc as Npc).IzracunajTargetOwnSpeed();
+    }
+
+	private void StartStopAI(bool stop)
+	{
+        ProcessMode = stop ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

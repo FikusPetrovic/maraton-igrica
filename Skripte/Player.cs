@@ -1,5 +1,7 @@
 using Godot;
 using System;
+using System.Collections.Generic;
+using System.Linq;
 
 public partial class Player : CharacterBody3D
 {
@@ -10,6 +12,7 @@ public partial class Player : CharacterBody3D
 	private Label DistanceLabel;
 	public int kmTraveled;
     private Label KmSplashtext;
+    public static Player instance;
 
     private Area3D NPCCollisionDetector;
     private Timer InvincibilityTimer;
@@ -17,27 +20,36 @@ public partial class Player : CharacterBody3D
 
 	public double timeSinceCrash; //curently useless
 
+	public bool STOP = false;
     public float globalSpeed = 1f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
 	public float targetGlobalSpeed = 8f;
     public float baseTargetGlobalSpeed = 8f;
-    public float acceleration = .5f;
+    public float acceleration = .3f;
 
-	[Signal] public delegate void GlobalSpeedChangedEventHandler(float newSpeed);
+	public List<PowerupBase> PowerUps = new List<PowerupBase>();
 
-	public override void _Ready()
-	{
-		DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
+	[Signal] public delegate void GlobalSpeedChangedEventHandler(float newSpeed); //observer
+	[Signal] public delegate void StopNPCSEventHandler(bool stop); //observer opet
+
+
+    public override void _Ready()
+    {
+        instance = this;
+        DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
         KmSplashtext = GetParent().FindChild("KmSplashtext") as Label;
         InvincibilityTimer = FindChild("InvincibilityTimer") as Timer;
 		InvincibilityTimer.Timeout += UnInvincible;
         NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
 		NPCCollisionDetector.BodyEntered += CrashIntoNPC;
-	}
+
+		//PowerUps.Add(GD.Load<Pistaljka>("res://PowerupResources/PistaljkaPowerup.tres"));
+
+    }
 
 
     public override void _Process(double delta)
     {
-		if (Input.IsActionJustPressed("Pistaljka")) //i proveri jel je imas lol
+		if (Input.IsActionJustPressed("Pistaljka") && PowerUps.OfType<Pistaljka>().Any()) //i proveri jel je imas lol
 			Pistaljka();
     }
 
@@ -78,14 +90,23 @@ public partial class Player : CharacterBody3D
 		}
 
 		Velocity = velocity;
-		MoveAndSlide();
 
 		timeSinceCrash += delta;
 
-		DistanceTraveled += delta * globalSpeed * 6;
+		string tmp = "\npowerups: \n";
+        foreach (var item in PowerUps)
+        {
+			tmp += item.DisplayName + " , lvl:" + item.currentLevel + "\n";
+        }
+
+		if (!STOP)
+		{
+			MoveAndSlide();
+			DistanceTraveled += delta * globalSpeed * 10;
+		}
 		DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() + 
 			"\nspeed: "+ Math.Floor(globalSpeed).ToString() + 
-			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() ;
+			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() + tmp ;
 
 		if (DistanceTraveled >= 1000)
 			PredjiKilometar();
@@ -118,8 +139,12 @@ public partial class Player : CharacterBody3D
 
         if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton)
         {
-			switch (kmTraveled)
+            PowerupDraft.instance.ShowDraft();
+            switch (kmTraveled)
 			{
+				case 1:
+					break;
+
 				case 21:
 					QueueFree();
 					break;
@@ -139,6 +164,17 @@ public partial class Player : CharacterBody3D
 
         }
     }
+
+	public void StopResumeNPCs()
+	{
+		STOP = !STOP;
+		EmitSignal(SignalName.StopNPCS, STOP);
+	}
+
+	public void RefreshPowerups()
+	{
+
+	}
 
 	public void Jump()
 	{
