@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://qcn2lu13wh24"]
+
+[ext_resource type="Script" uid="uid://c3v34lgi084su" path="res://Skripte/Player.cs" id="1_kelma"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_hymrb"]
+radius = 0.33251953
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_8twhp"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_8twhp"]
+radius = 0.3881836
+
+[node name="Player" type="CharacterBody3D" unique_id=1441725868]
+collision_mask = 2
+script = ExtResource("1_kelma")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1196445567]
+shape = SubResource("CylinderShape3D_hymrb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=822191367]
+mesh = SubResource("CapsuleMesh_8twhp")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="." unique_id=1863861931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79006267, 0)
+light_energy = 0.341
+omni_range = 1.35
+
+[node name="NPCCollisionDetector" type="Area3D" parent="." unique_id=1345136329]
+collision_layer = 0
+collision_mask = 4
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="NPCCollisionDetector" unique_id=624147282]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0888257, 0, 0)
+shape = SubResource("CylinderShape3D_8twhp")
+
+[node name="InvincibilityTimer" type="Timer" parent="." unique_id=1362237113]
+wait_time = 1.5
+one_shot = true

@@ -18,6 +18,7 @@ public partial class EnvironmentSegment : MeshInstance3D
         {
             (GetParent() as Environment).InstantiateNewSegment(Position.X + 8);
             QueueFree();
+            
         }
 
     }

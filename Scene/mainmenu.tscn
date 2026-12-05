@@ -1,0 +1,182 @@
+[gd_scene format=3 uid="uid://bh3jfw01mfuyt"]
+
+[ext_resource type="Script" uid="uid://d06qjxqi1vx7k" path="res://Skripte/MainMenuGUI.cs" id="1_5kvvq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
+font_size = 174
+
+[node name="Mainmenu" type="Node3D" unique_id=626925753]
+
+[node name="GUI" type="Control" parent="." unique_id=1180189511 node_paths=PackedStringArray("mainPage", "optionsPage", "changeSkinPage", "startGamePage")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_5kvvq")
+mainPage = NodePath("MainPage")
+optionsPage = NodePath("Opsns")
+changeSkinPage = NodePath("cejndz skin")
+startGamePage = NodePath("startPage")
+
+[node name="Label" type="Label" parent="GUI" unique_id=1207149957]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "MARATON D GEJM"
+label_settings = SubResource("LabelSettings_8twhp")
+
+[node name="MainPage" type="Control" parent="GUI" unique_id=685117981]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="START" type="Button" parent="GUI/MainPage" unique_id=1306574782]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 450.0
+offset_right = 567.0
+offset_bottom = 595.0
+text = "start"
+expand_icon = true
+
+[node name="OPTS" type="Button" parent="GUI/MainPage" unique_id=503582793]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 610.0
+offset_right = 574.0
+offset_bottom = 755.0
+text = "opsns"
+expand_icon = true
+
+[node name="SKIN" type="Button" parent="GUI/MainPage" unique_id=2081272660]
+layout_mode = 0
+offset_left = 1249.0
+offset_top = 861.0
+offset_right = 1733.0
+offset_bottom = 1006.0
+text = "promeni skin"
+expand_icon = true
+
+[node name="EXIT" type="Button" parent="GUI/MainPage" unique_id=908984062]
+layout_mode = 0
+offset_left = 89.0
+offset_top = 777.0
+offset_right = 573.0
+offset_bottom = 922.0
+text = "exit"
+expand_icon = true
+
+[node name="OPTS2" type="Button" parent="GUI/MainPage" unique_id=1524618661]
+layout_mode = 0
+offset_left = 716.0
+offset_top = 857.0
+offset_right = 1200.0
+offset_bottom = 1002.0
+text = "prijavi se na maraton, uzivo!"
+expand_icon = true
+
+[node name="Opsns" type="Control" parent="GUI" unique_id=324720611]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="BACK" type="Button" parent="GUI/Opsns" unique_id=972989785]
+layout_mode = 0
+offset_left = 65.0
+offset_top = 854.0
+offset_right = 549.0
+offset_bottom = 999.0
+text = "go bek"
+expand_icon = true
+
+[node name="cejndz skin" type="Control" parent="GUI" unique_id=1202761056]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="SELECT" type="Button" parent="GUI/cejndz skin" unique_id=1347097664]
+layout_mode = 0
+offset_left = 257.0
+offset_top = 942.0
+offset_right = 655.0
+offset_bottom = 1047.0
+text = "select
+"
+expand_icon = true
+
+[node name="startPage" type="Control" parent="GUI" unique_id=1397935191]
+visible = false
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="START" type="Button" parent="GUI/startPage" unique_id=1737065339]
+layout_mode = 0
+offset_left = 546.0
+offset_top = 849.0
+offset_right = 1030.0
+offset_bottom = 994.0
+text = "start"
+expand_icon = true
+
+[node name="SKIN" type="Button" parent="GUI/startPage" unique_id=2132855063]
+layout_mode = 0
+offset_left = 1249.0
+offset_top = 861.0
+offset_right = 1733.0
+offset_bottom = 1006.0
+text = "promeni skin"
+expand_icon = true
+
+[node name="BACK" type="Button" parent="GUI/startPage" unique_id=525744207]
+layout_mode = 0
+offset_left = 50.0
+offset_top = 852.0
+offset_right = 534.0
+offset_bottom = 997.0
+text = "exit"
+expand_icon = true
+
+[node name="Polumaraton" type="Button" parent="GUI/startPage" unique_id=869096334]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 486.0
+offset_right = 564.0
+offset_bottom = 631.0
+text = "Polumaraton
+"
+expand_icon = true
+
+[node name="Maraton" type="Button" parent="GUI/startPage" unique_id=671427017]
+layout_mode = 0
+offset_left = 576.0
+offset_top = 491.0
+offset_right = 1060.0
+offset_bottom = 636.0
+text = "maraton"
+expand_icon = true
+
+[node name="Beskonacno" type="Button" parent="GUI/startPage" unique_id=192174029]
+layout_mode = 0
+offset_left = 1084.0
+offset_top = 483.0
+offset_right = 1568.0
+offset_bottom = 628.0
+text = "beskonacno"
+expand_icon = true
+
+[connection signal="pressed" from="GUI/MainPage/START" to="GUI" method="ChangeToStartGame"]
+[connection signal="pressed" from="GUI/MainPage/OPTS" to="GUI" method="ChangeToOptions"]
+[connection signal="pressed" from="GUI/MainPage/SKIN" to="GUI" method="ChangeToSkin"]
+[connection signal="pressed" from="GUI/MainPage/EXIT" to="GUI" method="ExitGame"]
+[connection signal="pressed" from="GUI/MainPage/OPTS2" to="GUI" method="MaratonSajt"]
+[connection signal="pressed" from="GUI/Opsns/BACK" to="GUI" method="ChangeToMain"]
+[connection signal="pressed" from="GUI/cejndz skin/SELECT" to="GUI" method="SkinSelect"]
+[connection signal="pressed" from="GUI/startPage/START" to="GUI" method="StartGame"]
+[connection signal="pressed" from="GUI/startPage/SKIN" to="GUI" method="SkinSelect"]
+[connection signal="pressed" from="GUI/startPage/BACK" to="GUI" method="ChangeToMain"]
+[connection signal="pressed" from="GUI/startPage/Polumaraton" to="GUI" method="SelectPolumaraton"]
+[connection signal="pressed" from="GUI/startPage/Maraton" to="GUI" method="SelectMaraton"]
+[connection signal="pressed" from="GUI/startPage/Beskonacno" to="GUI" method="SelectEndless"]

@@ -5,6 +5,7 @@ using System.Runtime.InteropServices.JavaScript;
 public partial class NpcSpawner : Node
 {
 	[Export] public PackedScene npcPrefab;
+	public static NpcSpawner Instance; //OPET SINGLETON
 	public int wantedNPCS = 30;
 	private Random r = new Random();
 	private Timer respawnTimer;
@@ -17,9 +18,8 @@ public partial class NpcSpawner : Node
         respawnTimer = FindChild("Timer") as Timer;
 		respawnTimer.Timeout += TrySpawning;
 		PopulateAtStart();
-
-
-    }
+        Instance = this;
+	}	
 
 	private void PopulateAtStart()
 	{
@@ -33,6 +33,14 @@ public partial class NpcSpawner : Node
         }
     }
 
+	public void Pistaljka()
+	{
+        foreach (var npc in GetChildren())         {
+			if (npc.GetType() == typeof(Npc))
+				(npc as Npc).Pistaljka();         }
+    }
+
+
 	public void TrySpawning()
 	{
 		int tryAmount = r.Next(wantedNPCS/5)+3;
@@ -40,13 +48,18 @@ public partial class NpcSpawner : Node
 		{
 			if (GetChildCount() < wantedNPCS)
 			{
-				var npc = npcPrefab.Instantiate();
-                (npc as Node3D).Position = new Vector3(40 + r.Next(11), 1, r.Next(widthOfLane*2+1) - widthOfLane);
-                AddChild(npc);
-                (npc as Npc).widthOfLane = widthOfLane;
-                (npc as Npc).IzracunajTargetOwnSpeed();
+				SpawnNpc();
             }
 		}
+    }
+
+	private void SpawnNpc()
+	{
+        var npc = npcPrefab.Instantiate();
+        (npc as Node3D).Position = new Vector3(40 + r.Next(11), 1, r.Next(widthOfLane * 2 + 1) - widthOfLane);
+        AddChild(npc);
+        (npc as Npc).widthOfLane = widthOfLane;
+        (npc as Npc).IzracunajTargetOwnSpeed();
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

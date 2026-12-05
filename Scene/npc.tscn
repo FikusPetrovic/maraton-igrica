@@ -22,4 +22,5 @@ mesh = SubResource("CapsuleMesh_8twhp")
 
 [node name="Timer" type="Timer" parent="." unique_id=1552584114]
 wait_time = 0.5
+one_shot = true
 autostart = true

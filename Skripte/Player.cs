@@ -8,39 +8,57 @@ public partial class Player : CharacterBody3D
 
 	public double DistanceTraveled;
 	private Label DistanceLabel;
+	public int kmTraveled;
+    private Label KmSplashtext;
 
-	private Area3D NPCCollisionDetector;
+    private Area3D NPCCollisionDetector;
+    private Timer InvincibilityTimer;
+	private bool invincible;
 
-	public float globalSpeed = 1f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
+	public double timeSinceCrash; //curently useless
+
+    public float globalSpeed = 1f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
 	public float targetGlobalSpeed = 8f;
-	public float acceleration = 1;
+    public float baseTargetGlobalSpeed = 8f;
+    public float acceleration = .5f;
 
 	[Signal] public delegate void GlobalSpeedChangedEventHandler(float newSpeed);
 
 	public override void _Ready()
 	{
-		DistanceLabel = GetParent().FindChild("DistanceLabel") as Label;
-		NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
+		DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
+        KmSplashtext = GetParent().FindChild("KmSplashtext") as Label;
+        InvincibilityTimer = FindChild("InvincibilityTimer") as Timer;
+		InvincibilityTimer.Timeout += UnInvincible;
+        NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
 		NPCCollisionDetector.BodyEntered += CrashIntoNPC;
 	}
 
-	public void CrashIntoNPC(Node3D other)
-	{
-		//PLAY ANIAMTION
-		globalSpeed = 1;
-		(other as Npc).CrashIntoPlayer();
-	}
 
-	public override void _PhysicsProcess(double delta)
+    public override void _Process(double delta)
+    {
+		if (Input.IsActionJustPressed("Pistaljka")) //i proveri jel je imas lol
+			Pistaljka();
+    }
+
+    public override void _PhysicsProcess(double delta)
 	{
-		if (globalSpeed != targetGlobalSpeed) //ubrzaj ako si spor
-		{
-			globalSpeed = Math.Clamp(globalSpeed + (float)delta*acceleration, 0, targetGlobalSpeed);
-			EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
-		}
+		//if (globalSpeed != targetGlobalSpeed) //ubrzaj ako si spor
+		//{
+			if (globalSpeed < targetGlobalSpeed)
+			{
+				globalSpeed = Math.Clamp(globalSpeed + (float)delta * acceleration, 0, targetGlobalSpeed);
+            }
+			else
+			{
+				globalSpeed += (float)delta * acceleration / 20f;
+            }
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed); //might aswell change this to just be physicsprocess in all
+        //}
 
 		if (Input.IsActionPressed("ui_select"))
 			GetTree().ReloadCurrentScene();
+
 
 		Vector3 velocity = Velocity;
 
@@ -62,10 +80,74 @@ public partial class Player : CharacterBody3D
 		Velocity = velocity;
 		MoveAndSlide();
 
-		DistanceTraveled += delta * globalSpeed;
+		timeSinceCrash += delta;
+
+		DistanceTraveled += delta * globalSpeed * 6;
 		DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() + 
 			"\nspeed: "+ Math.Floor(globalSpeed).ToString() + 
 			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() ;
 
+		if (DistanceTraveled >= 1000)
+			PredjiKilometar();
+	}
+
+    public void CrashIntoNPC(Node3D other)
+    {
+        if (!invincible)
+        {
+            timeSinceCrash = 0;
+            //PLAY ANIAMTION
+            globalSpeed = 1;
+            (other as Npc).CrashIntoPlayer();
+            InvincibilityTimer.Start();
+            invincible = true;
+        }
+    }
+
+    private void UnInvincible()
+    {
+        invincible = false;
+    }
+
+    public void PredjiKilometar()
+    {
+        DistanceTraveled -= 1000;
+        kmTraveled++;
+        KmSplashtext.Text = (kmTraveled + 1) + "km";
+        (KmSplashtext.FindChild("AnimationPlayer") as AnimationPlayer).Play("Fade");
+
+        if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton)
+        {
+			switch (kmTraveled)
+			{
+				case 21:
+					QueueFree();
+					break;
+			}
+        }
+        else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton)
+        {
+            switch (kmTraveled)
+            {
+                case 42:
+                    QueueFree();
+                    break;
+            }
+        }
+        else if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+        {
+
+        }
+    }
+
+	public void Jump()
+	{
+
+	}
+
+	public void Pistaljka()
+	{
+		//play sound
+		NpcSpawner.Instance.Pistaljka();
 	}
 }

@@ -1,21 +1,14 @@
 [gd_scene format=3 uid="uid://5ewnc2bvu2hm"]
 
-[ext_resource type="Script" uid="uid://c3v34lgi084su" path="res://Skripte/Player.cs" id="1_itduk"]
+[ext_resource type="PackedScene" uid="uid://qcn2lu13wh24" path="res://Scene/player.tscn" id="1_k4uj8"]
 [ext_resource type="PackedScene" uid="uid://4poh887ueo0d" path="res://Scene/npc.tscn" id="2_1xs0i"]
 [ext_resource type="Script" uid="uid://bfqo4olv1k71f" path="res://Skripte/NpcSpawner.cs" id="2_hymrb"]
 [ext_resource type="Script" uid="uid://bgq518ffub1oi" path="res://Skripte/Environment.cs" id="4_w347q"]
 [ext_resource type="PackedScene" uid="uid://beiwnnk26ml65" path="res://Scene/placeholderSegment.tscn" id="5_k4uj8"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_hymrb"]
-radius = 0.33251953
-
-[sub_resource type="CapsuleMesh" id="CapsuleMesh_8twhp"]
-
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_8twhp"]
-radius = 0.3881836
+[ext_resource type="Script" uid="uid://csyetrwqtalxl" path="res://Skripte/MobileControls.cs" id="6_w347q"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q0da8"]
-size = Vector3(1.0620117, 1, 17.885254)
+size = Vector3(1, 1, 15)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_itduk"]
 size = Vector3(18.605225, 1, 0.80081177)
@@ -23,58 +16,78 @@ size = Vector3(18.605225, 1, 0.80081177)
 [sub_resource type="LabelSettings" id="LabelSettings_itduk"]
 font_size = 31
 
+[sub_resource type="LabelSettings" id="LabelSettings_w347q"]
+font_size = 82
+font_color = Color(0.5513197, 0.6090032, 0.8651788, 1)
+outline_size = 41
+outline_color = Color(0.23536044, 0.25709373, 0.5318773, 1)
+
+[sub_resource type="Animation" id="Animation_w347q"]
+resource_name = "Fade"
+length = 4.133333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.23333333, 2.8333333, 4.04),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Color(0.72156864, 0.72156864, 0.72156864, 0), Color(0.72156864, 0.72156864, 0.72156864, 1), Color(0.72156864, 0.72156864, 0.72156864, 1), Color(0.72156864, 0.72156864, 0.72156864, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_6qglr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_5e6iq"]
+_data = {
+&"Fade": SubResource("Animation_w347q"),
+&"RESET": SubResource("Animation_6qglr")
+}
+
 [node name="Node3D" type="Node3D" unique_id=1154200970]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1474271560]
 transform = Transform3D(-4.371139e-08, 0.7762327, -0.6304465, 0, 0.6304465, 0.7762327, 1, 3.393021e-08, -2.7557691e-08, -2.4802551, 7.167572, 2.8280401e-06)
 
-[node name="Player" type="CharacterBody3D" parent="." unique_id=607010558]
+[node name="Player" parent="." unique_id=1441725868 instance=ExtResource("1_k4uj8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
-collision_mask = 2
-script = ExtResource("1_itduk")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=976612048]
-shape = SubResource("CylinderShape3D_hymrb")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1493309675]
-mesh = SubResource("CapsuleMesh_8twhp")
-
-[node name="OmniLight3D" type="OmniLight3D" parent="Player" unique_id=1950939269]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.79006267, 0)
-light_energy = 0.341
-omni_range = 1.35
-
-[node name="NPCCollisionDetector" type="Area3D" parent="Player" unique_id=1735353431]
-collision_layer = 0
-collision_mask = 4
-monitorable = false
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/NPCCollisionDetector" unique_id=99506868]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0888257, 0, 0)
-shape = SubResource("CylinderShape3D_8twhp")
 
 [node name="PlayerBuffer" type="StaticBody3D" parent="." unique_id=252949049]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.217453, 0, 0)
 collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBuffer" unique_id=307935232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.423096, 0, -0.24682617)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0)
 shape = SubResource("BoxShape3D_q0da8")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayerBuffer" unique_id=2024388350]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.1128998, 0, -0.49365234)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, 0, 0)
 shape = SubResource("BoxShape3D_q0da8")
 
 [node name="CollisionShape3D3" type="CollisionShape3D" parent="PlayerBuffer" unique_id=1795314249]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.545807, 0, 7.5549164)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, 8)
 shape = SubResource("BoxShape3D_itduk")
 
 [node name="CollisionShape3D4" type="CollisionShape3D" parent="PlayerBuffer" unique_id=1870021552]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.091614, 0, -8.247298)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8)
 shape = SubResource("BoxShape3D_itduk")
 
-[node name="DistanceLabel" type="Label" parent="." unique_id=1375896028]
+[node name="DebugLabel" type="Label" parent="." unique_id=1375896028]
 offset_left = 10.0
 offset_top = 7.0
 offset_right = 569.0
@@ -96,3 +109,40 @@ transform = Transform3D(0.030238707, -0.6738164, -0.73828, -0.027575273, -0.7388
 [node name="Environment" type="Node" parent="." unique_id=1904565934]
 script = ExtResource("4_w347q")
 segmentPrefab = ExtResource("5_k4uj8")
+
+[node name="MobileControls" type="Control" parent="." unique_id=787453388]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("6_w347q")
+
+[node name="Button" type="Button" parent="MobileControls" unique_id=1471423563]
+layout_mode = 0
+offset_left = 45.0
+offset_top = 316.0
+offset_right = 322.0
+offset_bottom = 715.0
+
+[node name="Button2" type="Button" parent="MobileControls" unique_id=1693064039]
+layout_mode = 0
+offset_left = 1575.0
+offset_top = 316.0
+offset_right = 1852.0
+offset_bottom = 715.0
+
+[node name="KmSplashtext" type="Label" parent="." unique_id=1475432063]
+offset_left = 563.0
+offset_top = 56.0
+offset_right = 1368.0
+offset_bottom = 214.0
+label_settings = SubResource("LabelSettings_w347q")
+horizontal_alignment = 1
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="KmSplashtext" unique_id=1893701566]
+libraries/ = SubResource("AnimationLibrary_5e6iq")
+
+[connection signal="button_down" from="MobileControls/Button" to="MobileControls" method="LeftDown"]
+[connection signal="button_up" from="MobileControls/Button" to="MobileControls" method="LeftUp"]
+[connection signal="button_down" from="MobileControls/Button2" to="MobileControls" method="RightDown"]
+[connection signal="button_up" from="MobileControls/Button2" to="MobileControls" method="RightUp"]

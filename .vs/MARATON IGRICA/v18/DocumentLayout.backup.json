@@ -1,0 +1,109 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Godot Projects\\maraton-igrica\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\npcspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\npcspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\environment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\environmentsegment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\environmentsegment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EnvironmentSegment.cs",
+              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\EnvironmentSegment.cs",
+              "RelativeDocumentMoniker": "Skripte\\EnvironmentSegment.cs",
+              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\EnvironmentSegment.cs",
+              "RelativeToolTip": "Skripte\\EnvironmentSegment.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAA9AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T17:13:32.989Z",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Environment.cs",
+              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Environment.cs",
+              "RelativeDocumentMoniker": "Skripte\\Environment.cs",
+              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Environment.cs",
+              "RelativeToolTip": "Skripte\\Environment.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAmwBwAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T17:13:02.8Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Npc.cs",
+              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Npc.cs",
+              "RelativeDocumentMoniker": "Skripte\\Npc.cs",
+              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Npc.cs",
+              "RelativeToolTip": "Skripte\\Npc.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T15:33:40.336Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NpcSpawner.cs",
+              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\NpcSpawner.cs",
+              "RelativeDocumentMoniker": "Skripte\\NpcSpawner.cs",
+              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\NpcSpawner.cs",
+              "RelativeToolTip": "Skripte\\NpcSpawner.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAQwAsAAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T15:33:05.244Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Player.cs",
+              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Player.cs",
+              "RelativeDocumentMoniker": "Skripte\\Player.cs",
+              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Player.cs",
+              "RelativeToolTip": "Skripte\\Player.cs",
+              "ViewState": "AgIAACYAAAAAAAAAAAAwwD0AAAA0AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-03T14:42:42.622Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

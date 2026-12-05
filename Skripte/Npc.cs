@@ -48,6 +48,10 @@ public partial class Npc : CharacterBody3D
 
 	public void ChangeDir()
 	{
+		if (ChangeDirectionTimer.WaitTime != 0.5f) //zbog pistaljke
+			ChangeDirectionTimer.WaitTime = 0.5f;
+		ChangeDirectionTimer.Start();
+
 		int randomValue = r.Next(6);
 		if (randomValue == 0 && Position.Z < widthOfLane)
 		{
@@ -63,6 +67,13 @@ public partial class Npc : CharacterBody3D
         }
     }
 
+	public void Pistaljka()
+    {
+        ChangeDirectionTimer.WaitTime = .3;
+        ChangeDirectionTimer.Start();
+        direction = new Vector3(1, 0, 1f * Math.Sign(Position.Z - player.Position.Z));
+    }
+
 	public void CrashIntoPlayer()
 	{
 		ownSpeed = 0;
@@ -76,15 +87,15 @@ public partial class Npc : CharacterBody3D
         }
 
 		Vector3 velocity = Velocity;
-
 		velocity.X = direction.X * localSpeed;
 		velocity.Z = direction.Z * strafeSpeed;
-
 
 		Velocity = velocity;
 		MoveAndSlide();
 
 		if (Position.X < -35 || Position.X > 51) //ubij kad ode van ekrana
 			QueueFree();
+
+		Position = new Vector3(Position.X, Position.Y, Math.Clamp(Position.Z, -widthOfLane, widthOfLane));
 	}
 }
