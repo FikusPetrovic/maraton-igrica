@@ -1,10 +1,12 @@
 [gd_resource type="Resource" script_class="Pistaljka" format=3 uid="uid://dyurf5kritvdf"]
 
 [ext_resource type="Script" uid="uid://dbqp4qvh62jkf" path="res://Skripte/Power ups/Pistaljka.cs" id="1_0jlfv"]
+[ext_resource type="Texture2D" uid="uid://bvks2ht7p1v4w" path="res://Teksture/Power Up Icons/pistaljka.png" id="1_l62m4"]
 
 [resource]
 script = ExtResource("1_0jlfv")
 DisplayName = "Pistaljka"
-Description = "Duvanjem u pistaljku rastrgnes ljude ispred sebe i stvoris prolaz."
+Description = "Pištaljkom oslobodiš put ispred sebe."
+Icon = ExtResource("1_l62m4")
 maxLevel = 3
 metadata/_custom_type_script = "uid://dbqp4qvh62jkf"

@@ -4,9 +4,7 @@
 [ext_resource type="Script" uid="uid://8fiuo635du8o" path="res://Skripte/GUI/Leaderboard.cs" id="2_rv1bs"]
 [ext_resource type="Script" uid="uid://cwdweq2idlf30" path="res://Skripte/GUI/SkinButton.cs" id="2_vowho"]
 [ext_resource type="Script" uid="uid://b0nby72xsq03b" path="res://Skripte/GUI/LeaderboardFilterButton.cs" id="3_tfeq1"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
-font_size = 174
+[ext_resource type="Texture2D" uid="uid://568jhnvsll5y" path="res://Teksture/GUI/beogradskimaratonaclogo.png" id="5_tafl8"]
 
 [node name="Mainmenu" type="Node3D" unique_id=626925753]
 
@@ -20,14 +18,7 @@ mainPage = NodePath("MainPage")
 optionsPage = NodePath("Opsns")
 changeSkinPage = NodePath("cejndz skin")
 startGamePage = NodePath("startPage")
-leaderboard = NodePath("MainPage/Leaderboard/LEADERBORD")
-
-[node name="Label" type="Label" parent="GUI" unique_id=1207149957]
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
-text = "MARATON D GEJM"
-label_settings = SubResource("LabelSettings_8twhp")
+leaderboard = NodePath("MainPage/Leaderboard")
 
 [node name="MainPage" type="Control" parent="GUI" unique_id=685117981]
 anchors_preset = 0
@@ -36,54 +27,60 @@ offset_bottom = 40.0
 
 [node name="START" type="Button" parent="GUI/MainPage" unique_id=1306574782]
 layout_mode = 0
-offset_left = 661.0
+offset_left = 720.0
 offset_top = 312.0
-offset_right = 1145.0
+offset_right = 1204.0
 offset_bottom = 457.0
 text = "start"
 expand_icon = true
 
 [node name="OPTS" type="Button" parent="GUI/MainPage" unique_id=503582793]
 layout_mode = 0
-offset_left = 657.0
-offset_top = 481.0
-offset_right = 1141.0
-offset_bottom = 626.0
+offset_left = 720.0
+offset_top = 480.0
+offset_right = 1204.0
+offset_bottom = 625.0
 text = "opsns"
 expand_icon = true
 
 [node name="SKIN" type="Button" parent="GUI/MainPage" unique_id=2081272660]
 layout_mode = 0
-offset_left = 112.0
-offset_top = 843.0
-offset_right = 596.0
-offset_bottom = 988.0
+offset_left = 128.0
+offset_top = 864.0
+offset_right = 584.0
+offset_bottom = 984.0
 text = "promeni skin"
 expand_icon = true
 
 [node name="EXIT" type="Button" parent="GUI/MainPage" unique_id=908984062]
 layout_mode = 0
-offset_left = 647.0
-offset_top = 847.0
-offset_right = 1131.0
-offset_bottom = 992.0
+offset_left = 720.0
+offset_top = 816.0
+offset_right = 1204.0
+offset_bottom = 961.0
 text = "exit"
 expand_icon = true
 
 [node name="OPTS2" type="Button" parent="GUI/MainPage" unique_id=1524618661]
 layout_mode = 0
-offset_left = 658.0
-offset_top = 660.0
-offset_right = 1142.0
-offset_bottom = 805.0
+offset_left = 720.0
+offset_top = 648.0
+offset_right = 1204.0
+offset_bottom = 793.0
 text = "prijavi se na maraton, uzivo!"
 expand_icon = true
 
-[node name="Leaderboard" type="Control" parent="GUI/MainPage" unique_id=1205966388]
+[node name="Leaderboard" type="Control" parent="GUI/MainPage" unique_id=1205966388 node_paths=PackedStringArray("leaderboardText", "nextPageButton", "prevPageButton", "pageCounter")]
 anchors_preset = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 120.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 48.0
 script = ExtResource("2_rv1bs")
+leaderboardText = NodePath("LEADERBORD")
+nextPageButton = NodePath("Button4")
+prevPageButton = NodePath("Button5")
+pageCounter = NodePath("PageCounter")
 
 [node name="Button4" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=1368837735]
 layout_mode = 0
@@ -180,30 +177,30 @@ offset_bottom = 40.0
 
 [node name="SELECT" type="Button" parent="GUI/cejndz skin" unique_id=1347097664]
 layout_mode = 0
-offset_left = 257.0
-offset_top = 942.0
-offset_right = 655.0
-offset_bottom = 1047.0
+offset_left = 896.0
+offset_top = 944.0
+offset_right = 1294.0
+offset_bottom = 1049.0
 text = "select
 "
 expand_icon = true
 
 [node name="Button" type="Button" parent="GUI/cejndz skin" unique_id=926934302]
 layout_mode = 0
-offset_left = 99.0
-offset_top = 533.0
-offset_right = 294.0
-offset_bottom = 689.0
+offset_left = 1008.0
+offset_top = 480.0
+offset_right = 1203.0
+offset_bottom = 636.0
 text = "MARATONAK"
 script = ExtResource("2_vowho")
 skinPath = "res://Modeli/Skinovi/Maratonac1_BezAnimacija.glb"
 
 [node name="Button2" type="Button" parent="GUI/cejndz skin" unique_id=287654705]
 layout_mode = 0
-offset_left = 356.0
-offset_top = 551.0
-offset_right = 551.0
-offset_bottom = 707.0
+offset_left = 1272.0
+offset_top = 472.0
+offset_right = 1467.0
+offset_bottom = 628.0
 text = "KLAUDIJ"
 script = ExtResource("2_vowho")
 skinPath = "res://Modeli/Skinovi/Klaudije.glb"
@@ -216,58 +213,66 @@ offset_bottom = 40.0
 
 [node name="START" type="Button" parent="GUI/startPage" unique_id=1737065339]
 layout_mode = 0
-offset_left = 546.0
-offset_top = 849.0
-offset_right = 1030.0
-offset_bottom = 994.0
+offset_left = 1336.0
+offset_top = 864.0
+offset_right = 1820.0
+offset_bottom = 1009.0
 text = "start"
 expand_icon = true
 
 [node name="SKIN" type="Button" parent="GUI/startPage" unique_id=2132855063]
 layout_mode = 0
-offset_left = 1249.0
-offset_top = 861.0
-offset_right = 1733.0
-offset_bottom = 1006.0
+offset_left = 112.0
+offset_top = 856.0
+offset_right = 596.0
+offset_bottom = 1001.0
 text = "promeni skin"
 expand_icon = true
 
 [node name="BACK" type="Button" parent="GUI/startPage" unique_id=525744207]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 852.0
-offset_right = 534.0
-offset_bottom = 997.0
+offset_left = 784.0
+offset_top = 864.0
+offset_right = 1268.0
+offset_bottom = 1009.0
 text = "exit"
 expand_icon = true
 
 [node name="Polumaraton" type="Button" parent="GUI/startPage" unique_id=869096334]
 layout_mode = 0
-offset_left = 80.0
-offset_top = 486.0
-offset_right = 564.0
-offset_bottom = 631.0
+offset_left = 1312.0
+offset_top = 360.0
+offset_right = 1628.0
+offset_bottom = 505.0
 text = "Polumaraton
 "
 expand_icon = true
 
 [node name="Maraton" type="Button" parent="GUI/startPage" unique_id=671427017]
 layout_mode = 0
-offset_left = 576.0
-offset_top = 491.0
-offset_right = 1060.0
-offset_bottom = 636.0
+offset_left = 1296.0
+offset_top = 520.0
+offset_right = 1636.0
+offset_bottom = 640.0
 text = "maraton"
 expand_icon = true
 
 [node name="Beskonacno" type="Button" parent="GUI/startPage" unique_id=192174029]
 layout_mode = 0
-offset_left = 1084.0
-offset_top = 483.0
-offset_right = 1568.0
-offset_bottom = 628.0
+offset_left = 1304.0
+offset_top = 656.0
+offset_right = 1632.0
+offset_bottom = 768.0
 text = "beskonacno"
 expand_icon = true
+
+[node name="TextureRect" type="TextureRect" parent="GUI" unique_id=1433258203]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 16.0
+offset_right = 1549.0
+offset_bottom = 280.0
+texture = ExtResource("5_tafl8")
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1465613824]
 
@@ -277,9 +282,9 @@ expand_icon = true
 [connection signal="pressed" from="GUI/MainPage/EXIT" to="GUI" method="ExitGame"]
 [connection signal="pressed" from="GUI/MainPage/OPTS2" to="GUI" method="MaratonSajt"]
 [connection signal="pressed" from="GUI/Opsns/BACK" to="GUI" method="ChangeToMain"]
-[connection signal="pressed" from="GUI/cejndz skin/SELECT" to="GUI" method="SkinSelect"]
+[connection signal="pressed" from="GUI/cejndz skin/SELECT" to="GUI" method="FinishChoosingSkin"]
 [connection signal="pressed" from="GUI/startPage/START" to="GUI" method="StartGame"]
-[connection signal="pressed" from="GUI/startPage/SKIN" to="GUI" method="SkinSelect"]
+[connection signal="pressed" from="GUI/startPage/SKIN" to="GUI" method="ChangeToSkin"]
 [connection signal="pressed" from="GUI/startPage/BACK" to="GUI" method="ChangeToMain"]
 [connection signal="pressed" from="GUI/startPage/Polumaraton" to="GUI" method="SelectPolumaraton"]
 [connection signal="pressed" from="GUI/startPage/Maraton" to="GUI" method="SelectMaraton"]

@@ -8,7 +8,8 @@ public partial class PowerupDraft : Control
 	public static PowerupDraft instance;
     [Export] private PowerupBase[] preloadedPowerUps = [];
     public List<PowerupBase> NewPowerUps { get; private set; } = new();
-    public DraftButton[] draftButtons = new DraftButton[4];
+    public DraftButton[] draftButtons = new DraftButton[3];
+    [Export] public TextureRect[] draftBackgroundTextures = new TextureRect[3];
 
     private Random r = new Random();
 
@@ -26,13 +27,19 @@ public partial class PowerupDraft : Control
         }
 
         int i = 0;
-        foreach (var button in GetChildren())
+        //int j = 0;
+        foreach (var c in GetChildren())
         {
-            if (button.GetType() == typeof(DraftButton)) {
-                draftButtons[i] = button as DraftButton;
+            if (c.GetType() == typeof(DraftButton))
+            {
+                draftButtons[i] = c as DraftButton;
                 i++;
             }
-
+            /*else if (c.GetType() == typeof(TextureRect))
+            {
+                draftBackgroundTextures[j] = c as TextureRect;
+                j++;
+            }*/
         }
         Hide();
     }
@@ -43,15 +50,15 @@ public partial class PowerupDraft : Control
         var playerPowerups = new List<PowerupBase>(Player.instance.PowerUps);
         playerPowerups.RemoveAll(item => item != null && item.maxLevel == item.currentLevel);
 
-        if (playerPowerups.Count + NewPowerUps.Count == 0)
+        if (Player.instance.PowerUps.Count == 3 && playerPowerups.Count == 0) //POWERUP CAP
         {
             return;
         }
         Show();
         GetTree().Paused = true;
 
-        int j = 0;
-        for (int i = 0; i < 2; i++)
+        int j = 0; //broj powerupova rn
+        for (int i = 0; i < 3; i++)
         {
             if (playerPowerups.Count == 0)
                 break;
@@ -65,19 +72,31 @@ public partial class PowerupDraft : Control
         var currentPowerupPool = new List<PowerupBase>(NewPowerUps);
         while (j < draftButtons.Length)
         {
-            if (currentPowerupPool.Count == 0)
+            if (currentPowerupPool.Count == 0 || Player.instance.PowerUps.Count == 3)
             {
                 draftButtons[j].Hide();
+                if (j == 1)
+                    draftButtons[2].Hide();
                 break;
             }
-
-            var rn = r.Next(currentPowerupPool.Count);
-            draftButtons[j].PutPowerup(currentPowerupPool[rn]);
-            draftButtons[j].alreadyOwned = false;
-            currentPowerupPool.RemoveAt(rn);
+            else
+            {
+                var rn = r.Next(currentPowerupPool.Count);
+                currentPowerupPool[rn].currentLevel = 0;
+                draftButtons[j].PutPowerup(currentPowerupPool[rn]);
+                draftButtons[j].alreadyOwned = false;
+                currentPowerupPool.RemoveAt(rn);
+            }
             j++;
         }
-	}
+        for (int i = 0;i < draftBackgroundTextures.Length; i++)
+        {
+            if (i == j-1)
+                draftBackgroundTextures[i].Show();
+            else
+                draftBackgroundTextures[i].Hide();
+        }
+    }
 
     public void PickDraft(PowerupBase power, bool owned)
     {
@@ -89,6 +108,7 @@ public partial class PowerupDraft : Control
         else
         {
             NewPowerUps.Remove(power);
+            power.currentLevel = 1;
             Player.instance.PowerUps.Add(power);
         }
         Player.instance.RefreshPowerups();

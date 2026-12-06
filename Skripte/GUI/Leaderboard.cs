@@ -30,8 +30,8 @@ public partial class Leaderboard : Control
 
 
         /*
-        foreach sta vec in json //ZA DODAVANJE SAMOG TEKSTA
-        leaderboardText.AddText= $"|{rank}| [b]{nickname}[/b] | {score}\n"; //nisam probao ovo [b] za boldovanje, vljd radi
+        foreach (var entry in json) //ZA DODAVANJE SAMOG TEKSTA
+        leaderboardText.AddText= $"|{entry.rank}| [b]{entry.nickname}[/b] | {entry.score}\n"; //nisam probao ovo [b] za boldovanje, vljd radi
         
 
         pageCounter.Text = $"{currentPage} / {page_count}"; //onaj brojac koji pokazuje dole na kojoj si stranici

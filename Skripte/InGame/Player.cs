@@ -53,6 +53,9 @@ public partial class Player : CharacterBody3D
 	[Signal] public delegate void StopNPCSEventHandler(bool stop); //observer opet
 
 
+    [Export] private bool DEBUG = false;
+
+
     private void SetupSkinmodel()
     {
         
@@ -96,10 +99,14 @@ public partial class Player : CharacterBody3D
 
     public override void _Process(double delta)
     {
-		if (Input.IsActionJustPressed("Pistaljka") && PowerUps.OfType<Pistaljka>().Any())
-			Pistaljka();
-        if (Input.IsActionJustPressed("Skok") && PowerUps.OfType<Skok>().Any())
+        if (Input.IsActionJustPressed("Pistaljka"))
+        {
+            Pistaljka();
+        }
+        if (Input.IsActionJustPressed("Skok"))
+        { 
             Jump();
+        }
         if (Input.IsActionJustPressed("ui_cancel"))
             GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
     }
@@ -148,6 +155,7 @@ public partial class Player : CharacterBody3D
         if (skokLeft != 0)
         {
             skokLeft = Math.Max(0, skokLeft - (float)delta);
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
             velocity.Z *= 0.2f; ////sporiji strafe tokom skoka
             velocity.X = 0;
         }
@@ -171,17 +179,17 @@ public partial class Player : CharacterBody3D
 		DistanceTraveled += delta * globalSpeed * 10;
 
 
-        //DEBUG TEKST
-        string tmp = "\npowerups: \n";
-        foreach (var item in PowerUps)
+        if (DEBUG)
         {
-            tmp += item.DisplayName + " , lvl:" + item.currentLevel + "\n";
+            string tmp = "\npowerups: \n";
+            foreach (var item in PowerUps)
+            {
+                tmp += item.DisplayName + " , lvl:" + item.currentLevel + "\n";
+            }
+            DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() +
+                "\nspeed: " + Math.Round(globalSpeed, 2).ToString() + "/" + targetGlobalSpeed + "\nacc:" + acceleration +
+                "\nnpc count: " + GetParent().FindChild("NPCSpawner").GetChildCount() + tmp;
         }
-        DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() + 
-			"\nspeed: "+ Math.Round(globalSpeed, 2).ToString() + "/" + targetGlobalSpeed + "\nacc:" + acceleration +  
-			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() + tmp ;
-        ///////
-        ///
 
 
         if (animPlayer.CurrentAnimation == "Run")
@@ -250,7 +258,7 @@ public partial class Player : CharacterBody3D
 				case 1:
 					break;
 
-				case 2: //treba da bude 21
+				case 21: //treba da bude 21
                     SubmitRunToLeaderboard();
                     GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
                     break;
@@ -279,7 +287,11 @@ public partial class Player : CharacterBody3D
         speedUponCrash = 1.5f;
         if (PowerUps.OfType<Pistaljka>().Any())
         {
-            //pokazi dugme za pistaljku
+            (GetParent().FindChild("MobileControls").FindChild("Pist") as Button).Show();
+        }
+        if (PowerUps.OfType<Skok>().Any())
+        {
+            (GetParent().FindChild("MobileControls").FindChild("Skok") as Button).Show();
         }
         if (PowerUps.OfType<Adrenalin>().Any())
         {
@@ -304,7 +316,7 @@ public partial class Player : CharacterBody3D
 
 	public void Jump()
 	{
-        if (skokLeft == 0 && globalSpeed > runGranica)
+        if (PowerUps.OfType<Skok>().Any() && skokLeft == 0 && globalSpeed > runGranica)
         {
             skokLeft = 1f;
             skokSpeed = PowerUps.OfType<Skok>().FirstOrDefault().GetAdequateBoost();
@@ -314,8 +326,11 @@ public partial class Player : CharacterBody3D
 
 	public void Pistaljka()
 	{
-		//play sound
-		NpcSpawner.Instance.Pistaljka(PowerUps.OfType<Pistaljka>().FirstOrDefault().currentLevel);
+        if (PowerUps.OfType<Pistaljka>().Any())
+        {
+            //play sound
+            NpcSpawner.Instance.Pistaljka(PowerUps.OfType<Pistaljka>().FirstOrDefault().currentLevel);
+        }
 	}
 
 	public void OnLeaveProximity(Node3D other) //adrenialine

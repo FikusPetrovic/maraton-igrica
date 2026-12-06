@@ -1,9 +1,12 @@
 [gd_resource type="Resource" script_class="Bandazer" format=3 uid="uid://bp0xwws36log5"]
 
+[ext_resource type="Texture2D" uid="uid://b7sxpxijynrhg" path="res://Teksture/Power Up Icons/bandazer.png" id="1_d66ns"]
 [ext_resource type="Script" uid="uid://chleq3vyqdl8r" path="res://Skripte/Power ups/Bandazer.cs" id="1_nssir"]
 
 [resource]
 script = ExtResource("1_nssir")
 DisplayName = "Bandaze"
+Description = "Sudari sa drugim trkačima su manje opasni."
+Icon = ExtResource("1_d66ns")
 maxLevel = 3
 metadata/_custom_type_script = "uid://chleq3vyqdl8r"

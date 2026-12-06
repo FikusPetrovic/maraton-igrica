@@ -4,6 +4,6 @@ using System;
 [GlobalClass]
 public partial class VazdusniDjonovi : PowerupBase
 {
-    public static float[] accelerationBoost = [-.03f, -.06f, -.08f];
-    public static float[] maxSpeedBoost = [1, 2, 3];
+    public static float[] accelerationBoost = [-.02f, -.04f, -.06f];
+    public static float[] maxSpeedBoost = [2, 4, 6];
 }

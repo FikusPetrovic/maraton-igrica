@@ -15,10 +15,13 @@ public partial class DraftButton : Button
 	public void PutPowerup(PowerupBase p)
 	{
 		powerup = p;
-		Text = powerup.DisplayName + ": " + powerup.Description;
-	}
+		(FindChild("Name") as Label).Text = powerup.DisplayName;
+        (FindChild("Description") as Label).Text = powerup.Description;
+        (FindChild("Level") as Label).Text = $"{powerup.currentLevel}→{powerup.currentLevel+1}";
+        (FindChild("Icon") as TextureRect).Texture = powerup.Icon;
+    }
 
-	public void PickThis()
+    public void PickThis()
 	{
 		(GetParent() as PowerupDraft).PickDraft(powerup, alreadyOwned);
 	}

@@ -13,6 +13,8 @@ public partial class MainMenuGUI : Control
     private Autoload.RunLength rl;
     private Node3D model;
 
+    private bool onMainScreenB4SkinSelect = true;
+
     public override void _Ready()
 	{
         ChangeToMain();
@@ -40,7 +42,7 @@ public partial class MainMenuGUI : Control
         var inst = scene.Instantiate<Node3D>();
         GetParent().CallDeferred(Node.MethodName.AddChild, inst);
         inst.Name = "Model";
-        inst.Position = new Vector3(-1.6f, -0.7f, -2);
+        inst.Position = new Vector3(-1.7f, -0.8f, -2);
         inst.RotationDegrees = new Vector3(0, 40, 0);
         inst.Scale = new Vector3(0.1f, 0.1f, 0.1f);
         model = inst;
@@ -75,7 +77,12 @@ public partial class MainMenuGUI : Control
 
     public void ChangeToSkin()
     {
-        mainPage.Hide();
+        if (mainPage.Visible)
+            onMainScreenB4SkinSelect = true;
+        else
+            onMainScreenB4SkinSelect = false;
+
+    mainPage.Hide();
         optionsPage.Hide();
         changeSkinPage.Show();
         startGamePage.Hide();
@@ -101,9 +108,12 @@ public partial class MainMenuGUI : Control
     }
 
 
-    public void SkinSelect()
+    public void FinishChoosingSkin()
     {
-        ChangeToMain();
+        if (onMainScreenB4SkinSelect)
+            ChangeToMain();
+        else
+            ChangeToStartGame();`
     }
 
     public void ExitGame()

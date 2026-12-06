@@ -6,13 +6,18 @@
 [ext_resource type="Script" uid="uid://bgq518ffub1oi" path="res://Skripte/InGame/Environment.cs" id="4_w347q"]
 [ext_resource type="PackedScene" uid="uid://45th2pq1mvq1" path="res://Scene/SegmentiMapeScene/put.tscn" id="5_bh7xs"]
 [ext_resource type="Script" uid="uid://csyetrwqtalxl" path="res://Skripte/GUI/MobileControls.cs" id="6_w347q"]
-[ext_resource type="Script" uid="uid://cwh8kj28a0dle" path="res://Skripte/GUI/DraftButton.cs" id="7_6qglr"]
 [ext_resource type="Script" uid="uid://bj4sxmojwh6yy" path="res://Skripte/GUI/PowerupDraft.cs" id="7_svmyc"]
+[ext_resource type="Texture2D" uid="uid://bvks2ht7p1v4w" path="res://Teksture/Power Up Icons/pistaljka.png" id="7_wb0w3"]
+[ext_resource type="Texture2D" uid="uid://b7ow0q0rf20od" path="res://Teksture/Power Up Icons/skoka.png" id="8_j2cb6"]
 [ext_resource type="Resource" uid="uid://cv6yy1jt02jdv" path="res://PowerupResources/AdrenalinPowerup.tres" id="9_bh7xs"]
 [ext_resource type="Resource" uid="uid://dyurf5kritvdf" path="res://PowerupResources/PistaljkaPowerup.tres" id="10_5g16c"]
 [ext_resource type="Resource" uid="uid://djhkw5swr470f" path="res://PowerupResources/VazdusniDjonoviPowerup.tres" id="10_bh7xs"]
 [ext_resource type="Resource" uid="uid://bqq82j28o136r" path="res://PowerupResources/SkokPowerup.tres" id="11_5g16c"]
 [ext_resource type="Resource" uid="uid://bp0xwws36log5" path="res://PowerupResources/BandazerPowerup.tres" id="12_b2frj"]
+[ext_resource type="Texture2D" uid="uid://chr4eo8mmvj6a" path="res://Teksture/GUI/draft/draft1.png" id="14_r28je"]
+[ext_resource type="Texture2D" uid="uid://dvrwqjqt2m8vw" path="res://Teksture/GUI/draft/draft2.png" id="15_4p2r2"]
+[ext_resource type="Texture2D" uid="uid://bjq4135qlwb6t" path="res://Teksture/GUI/draft/draft3.png" id="16_o4ddp"]
+[ext_resource type="PackedScene" uid="uid://x5vx16v8itxw" path="res://Scene/draftOptionButton.tscn" id="18_o4ddp"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q0da8"]
 size = Vector3(1, 1, 15)
@@ -66,15 +71,13 @@ _data = {
 &"RESET": SubResource("Animation_6qglr")
 }
 
-[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
-font_size = 57
-
 [node name="Node3D" type="Node3D" unique_id=1154200970]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1474271560]
 transform = Transform3D(-4.3253355e-08, 0.6770715, -0.7359173, -6.3113e-09, 0.7359173, 0.6770715, 1, 3.3930206e-08, -2.755769e-08, -2.4802551, 6.548578, 2.8280401e-06)
 
 [node name="Player" parent="." unique_id=1441725868 instance=ExtResource("1_k4uj8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
 
 [node name="NPCSpawner" type="Node" parent="." unique_id=392520695]
 script = ExtResource("2_hymrb")
@@ -89,7 +92,7 @@ collision_layer = 2
 collision_mask = 0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="PlayerBuffer" unique_id=307935232]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.5, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 0, 0)
 shape = SubResource("BoxShape3D_q0da8")
 
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="PlayerBuffer" unique_id=2024388350]
@@ -114,29 +117,72 @@ offset_left = 10.0
 offset_top = 7.0
 offset_right = 569.0
 offset_bottom = 165.0
+mouse_filter = 1
 text = "200 METARA ALOOO"
 label_settings = SubResource("LabelSettings_itduk")
 
 [node name="MobileControls" type="Control" parent="." unique_id=787453388]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("6_w347q")
+metadata/_edit_lock_ = true
 
 [node name="Button" type="Button" parent="MobileControls" unique_id=1471423563]
 layout_mode = 0
-offset_left = 45.0
-offset_top = 316.0
-offset_right = 322.0
-offset_bottom = 715.0
+offset_left = -23.0
+offset_top = -40.0
+offset_right = 452.0
+offset_bottom = 1099.0
+focus_mode = 0
+flat = true
 
 [node name="Button2" type="Button" parent="MobileControls" unique_id=1693064039]
 layout_mode = 0
-offset_left = 1575.0
-offset_top = 316.0
-offset_right = 1852.0
-offset_bottom = 715.0
+offset_left = 1485.0
+offset_top = -36.0
+offset_right = 1937.0
+offset_bottom = 1125.0
+focus_mode = 0
+flat = true
+
+[node name="Skok" type="Button" parent="MobileControls" unique_id=207095385]
+layout_mode = 0
+offset_left = 1538.0
+offset_top = 30.0
+offset_right = 1874.0
+offset_bottom = 352.0
+focus_mode = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="MobileControls/Skok" unique_id=562434893]
+layout_mode = 0
+offset_left = 7.000024
+offset_top = -4.0
+offset_right = 71.00002
+offset_bottom = 60.0
+scale = Vector2(5, 5)
+texture = ExtResource("8_j2cb6")
+
+[node name="Pist" type="Button" parent="MobileControls" unique_id=207106464]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 27.0
+offset_right = 385.0
+offset_bottom = 349.0
+focus_mode = 0
+flat = true
+
+[node name="TextureRect" type="TextureRect" parent="MobileControls/Pist" unique_id=1604293271]
+layout_mode = 0
+offset_left = 13.000015
+offset_top = 12.999999
+offset_right = 77.000015
+offset_bottom = 77.0
+scale = Vector2(5, 5)
+texture = ExtResource("7_wb0w3")
 
 [node name="KmSplashtext" type="Label" parent="." unique_id=1475432063]
 offset_left = 563.0
@@ -149,15 +195,17 @@ horizontal_alignment = 1
 [node name="AnimationPlayer" type="AnimationPlayer" parent="KmSplashtext" unique_id=1893701566]
 libraries/ = SubResource("AnimationLibrary_5e6iq")
 
-[node name="PowerupDraft" type="Control" parent="." unique_id=1493820010]
+[node name="PowerupDraft" type="Control" parent="." unique_id=1493820010 node_paths=PackedStringArray("draftBackgroundTextures")]
 process_mode = 2
-visible = false
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_svmyc")
 preloadedPowerUps = [ExtResource("9_bh7xs"), ExtResource("10_5g16c"), ExtResource("10_bh7xs"), ExtResource("11_5g16c"), ExtResource("12_b2frj")]
+draftBackgroundTextures = [NodePath("draftBackgroundTexture1"), NodePath("draftBackgroundTexture2"), NodePath("draftBackgroundTexture3")]
+metadata/_edit_lock_ = true
 
 [node name="ColorRect" type="ColorRect" parent="PowerupDraft" unique_id=681996995]
 z_index = 1
@@ -166,53 +214,77 @@ offset_right = 1929.0
 offset_bottom = 1082.0
 color = Color(0, 0, 0, 0.19215687)
 
-[node name="1" type="Button" parent="PowerupDraft" unique_id=1059376576]
-z_index = 2
-layout_mode = 0
-offset_left = 552.0
-offset_top = 224.0
-offset_right = 1268.0
-offset_bottom = 350.0
-script = ExtResource("7_6qglr")
+[node name="draftBackgroundTexture1" type="TextureRect" parent="PowerupDraft" unique_id=900821056]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 546.0
+offset_top = 112.0
+offset_right = 1326.0
+offset_bottom = 531.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("14_r28je")
 
-[node name="2" type="Button" parent="PowerupDraft" unique_id=2130314032]
-z_index = 2
-layout_mode = 0
-offset_left = 556.0
-offset_top = 378.0
-offset_right = 1272.0
-offset_bottom = 521.0
-script = ExtResource("7_6qglr")
+[node name="draftBackgroundTexture2" type="TextureRect" parent="PowerupDraft" unique_id=1779985580]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 548.0
+offset_top = 109.0
+offset_right = 1328.0
+offset_bottom = 725.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("15_4p2r2")
 
-[node name="3" type="Button" parent="PowerupDraft" unique_id=427308821]
-z_index = 2
-layout_mode = 0
-offset_left = 557.0
-offset_top = 561.0
-offset_right = 1273.0
-offset_bottom = 711.0
-script = ExtResource("7_6qglr")
+[node name="draftBackgroundTexture3" type="TextureRect" parent="PowerupDraft" unique_id=2125716833]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 545.0
+offset_top = 107.5
+offset_right = 1325.0
+offset_bottom = 931.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("16_o4ddp")
 
-[node name="4" type="Button" parent="PowerupDraft" unique_id=2074404224]
-z_index = 2
+[node name="1" parent="PowerupDraft" unique_id=2094518471 instance=ExtResource("18_o4ddp")]
 layout_mode = 0
-offset_left = 560.0
-offset_top = 753.0
-offset_right = 1276.0
-offset_bottom = 896.0
-script = ExtResource("7_6qglr")
+offset_left = 592.0
+offset_top = 328.0
+offset_right = 1333.0
+offset_bottom = 520.0
 
-[node name="Label" type="Label" parent="PowerupDraft" unique_id=1263404184]
-z_index = 2
+[node name="2" parent="PowerupDraft" unique_id=1460458455 instance=ExtResource("18_o4ddp")]
 layout_mode = 0
-offset_left = 656.0
-offset_top = 130.0
-offset_right = 1161.0
-offset_bottom = 306.0
-text = "IZABERI POWERUP"
-label_settings = SubResource("LabelSettings_8twhp")
+offset_left = 600.0
+offset_top = 520.0
+offset_right = 1341.0
+offset_bottom = 712.0
+
+[node name="3" parent="PowerupDraft" unique_id=1605648729 instance=ExtResource("18_o4ddp")]
+layout_mode = 0
+offset_left = 600.0
+offset_top = 712.0
+offset_right = 1341.0
+offset_bottom = 904.0
 
 [connection signal="button_down" from="MobileControls/Button" to="MobileControls" method="LeftDown"]
 [connection signal="button_up" from="MobileControls/Button" to="MobileControls" method="LeftUp"]
 [connection signal="button_down" from="MobileControls/Button2" to="MobileControls" method="RightDown"]
 [connection signal="button_up" from="MobileControls/Button2" to="MobileControls" method="RightUp"]
+[connection signal="pressed" from="MobileControls/Skok" to="MobileControls" method="PressSkok"]
+[connection signal="pressed" from="MobileControls/Pist" to="MobileControls" method="PressPistaljka"]
