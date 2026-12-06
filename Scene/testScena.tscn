@@ -4,11 +4,15 @@
 [ext_resource type="PackedScene" uid="uid://4poh887ueo0d" path="res://Scene/npc.tscn" id="2_1xs0i"]
 [ext_resource type="Script" uid="uid://bfqo4olv1k71f" path="res://Skripte/NpcSpawner.cs" id="2_hymrb"]
 [ext_resource type="Script" uid="uid://bgq518ffub1oi" path="res://Skripte/Environment.cs" id="4_w347q"]
-[ext_resource type="PackedScene" uid="uid://beiwnnk26ml65" path="res://Scene/placeholderSegment.tscn" id="5_k4uj8"]
+[ext_resource type="PackedScene" uid="uid://45th2pq1mvq1" path="res://Scene/SegmentiMapeScene/put.tscn" id="5_bh7xs"]
 [ext_resource type="Script" uid="uid://csyetrwqtalxl" path="res://Skripte/MobileControls.cs" id="6_w347q"]
 [ext_resource type="Script" uid="uid://cwh8kj28a0dle" path="res://Skripte/DraftButton.cs" id="7_6qglr"]
 [ext_resource type="Script" uid="uid://bj4sxmojwh6yy" path="res://Skripte/PowerupDraft.cs" id="7_svmyc"]
-[ext_resource type="Script" uid="uid://dbqp4qvh62jkf" path="res://Skripte/Power ups/Pistaljka.cs" id="8_bh7xs"]
+[ext_resource type="Resource" uid="uid://cv6yy1jt02jdv" path="res://PowerupResources/AdrenalinPowerup.tres" id="9_bh7xs"]
+[ext_resource type="Resource" uid="uid://dyurf5kritvdf" path="res://PowerupResources/PistaljkaPowerup.tres" id="10_5g16c"]
+[ext_resource type="Resource" uid="uid://djhkw5swr470f" path="res://PowerupResources/VazdusniDjonoviPowerup.tres" id="10_bh7xs"]
+[ext_resource type="Resource" uid="uid://bqq82j28o136r" path="res://PowerupResources/SkokPowerup.tres" id="11_5g16c"]
+[ext_resource type="Resource" uid="uid://bp0xwws36log5" path="res://PowerupResources/BandazerPowerup.tres" id="12_b2frj"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_q0da8"]
 size = Vector3(1, 1, 15)
@@ -62,52 +66,23 @@ _data = {
 &"RESET": SubResource("Animation_6qglr")
 }
 
-[sub_resource type="Resource" id="Resource_g1li3"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
-[sub_resource type="Resource" id="Resource_svmyc"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka2"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
-[sub_resource type="Resource" id="Resource_bh7xs"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka3"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
-[sub_resource type="Resource" id="Resource_5g16c"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka4"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
-[sub_resource type="Resource" id="Resource_b2frj"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka5"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
-[sub_resource type="Resource" id="Resource_y1uom"]
-script = ExtResource("8_bh7xs")
-DisplayName = "Pistaljka6"
-maxLevel = 2
-metadata/_custom_type_script = "uid://dbqp4qvh62jkf"
-
 [sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
 font_size = 57
 
 [node name="Node3D" type="Node3D" unique_id=1154200970]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1474271560]
-transform = Transform3D(-4.371139e-08, 0.7762327, -0.6304465, 0, 0.6304465, 0.7762327, 1, 3.393021e-08, -2.7557691e-08, -2.4802551, 7.167572, 2.8280401e-06)
+transform = Transform3D(-4.3253355e-08, 0.6770715, -0.7359173, -6.3113e-09, 0.7359173, 0.6770715, 1, 3.3930206e-08, -2.755769e-08, -2.4802551, 6.548578, 2.8280401e-06)
 
 [node name="Player" parent="." unique_id=1441725868 instance=ExtResource("1_k4uj8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+
+[node name="NPCSpawner" type="Node" parent="." unique_id=392520695]
+script = ExtResource("2_hymrb")
+npcPrefab = ExtResource("2_1xs0i")
+
+[node name="Timer" type="Timer" parent="NPCSpawner" unique_id=1057653056]
+wait_time = 0.5
+autostart = true
 
 [node name="PlayerBuffer" type="StaticBody3D" parent="." unique_id=252949049]
 collision_layer = 2
@@ -129,6 +104,11 @@ shape = SubResource("BoxShape3D_itduk")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0, -8)
 shape = SubResource("BoxShape3D_itduk")
 
+[node name="Environment" type="Node" parent="." unique_id=1904565934]
+script = ExtResource("4_w347q")
+putPrefab = ExtResource("5_bh7xs")
+centarPrefabs = Array[PackedScene]([])
+
 [node name="DebugLabel" type="Label" parent="." unique_id=1375896028]
 offset_left = 10.0
 offset_top = 7.0
@@ -136,21 +116,6 @@ offset_right = 569.0
 offset_bottom = 165.0
 text = "200 METARA ALOOO"
 label_settings = SubResource("LabelSettings_itduk")
-
-[node name="NPCSpawner" type="Node" parent="." unique_id=392520695]
-script = ExtResource("2_hymrb")
-npcPrefab = ExtResource("2_1xs0i")
-
-[node name="Timer" type="Timer" parent="NPCSpawner" unique_id=1057653056]
-wait_time = 0.5
-autostart = true
-
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1482312894]
-transform = Transform3D(0.030238707, -0.6738164, -0.73828, -0.027575273, -0.738899, 0.67325187, -0.9991624, 3.5242196e-09, -0.040924013, 2.2668905, 5.453544, 0)
-
-[node name="Environment" type="Node" parent="." unique_id=1904565934]
-script = ExtResource("4_w347q")
-segmentPrefab = ExtResource("5_k4uj8")
 
 [node name="MobileControls" type="Control" parent="." unique_id=787453388]
 layout_mode = 3
@@ -185,12 +150,14 @@ horizontal_alignment = 1
 libraries/ = SubResource("AnimationLibrary_5e6iq")
 
 [node name="PowerupDraft" type="Control" parent="." unique_id=1493820010]
+process_mode = 2
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
 script = ExtResource("7_svmyc")
-preloadedPowerUps = [SubResource("Resource_g1li3"), SubResource("Resource_svmyc"), SubResource("Resource_bh7xs"), SubResource("Resource_5g16c"), SubResource("Resource_b2frj"), SubResource("Resource_y1uom")]
+preloadedPowerUps = [ExtResource("9_bh7xs"), ExtResource("10_5g16c"), ExtResource("10_bh7xs"), ExtResource("11_5g16c"), ExtResource("12_b2frj")]
 
 [node name="ColorRect" type="ColorRect" parent="PowerupDraft" unique_id=681996995]
 z_index = 1

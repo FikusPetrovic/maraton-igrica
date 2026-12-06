@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://45th2pq1mvq1"]
+
+[ext_resource type="PackedScene" uid="uid://b8sjpq4mqd2nn" path="res://Modeli/SegmentiMapeModeli/Centar/Put.fbx" id="1_plcdu"]
+[ext_resource type="Script" uid="uid://d2wfhmvsf4xy1" path="res://Skripte/EnvironmentSegment.cs" id="2_a1axc"]
+
+[node name="Put" unique_id=1940888946 instance=ExtResource("1_plcdu")]
+script = ExtResource("2_a1axc")
+
+[node name="Put" parent="." index="0" unique_id=1624409941]
+transform = Transform3D(100, 0, 0, 0, -4.3711384e-06, 99.99999, 0, -99.99999, -4.3711384e-06, 0, 0, 0)

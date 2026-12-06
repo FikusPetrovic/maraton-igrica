@@ -1,4 +1,5 @@
 using Godot;
+using MaratonIgrica.Skripte;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,6 +8,7 @@ public partial class Player : CharacterBody3D
 {
 	private const float cStrafeSpeed = 10.0f;
 	private const float cForwardSpeed = 4.0f;
+    private const int runGranica = 4;
 
 	public double DistanceTraveled;
 	private Label DistanceLabel;
@@ -14,68 +16,112 @@ public partial class Player : CharacterBody3D
     private Label KmSplashtext;
     public static Player instance;
 
+    //private AnimationTree animTree;
+    private AnimationPlayer animPlayer;
+    //private AnimationNodeStateMachinePlayback animPlayback;
+
+    private Camera3D cam;
     private Area3D NPCCollisionDetector;
+    private Area3D NPCProximityDetector;
     private Timer InvincibilityTimer;
 	private bool invincible;
 
 	public double timeSinceCrash; //curently useless
 
-	public bool STOP = false;
-    public float globalSpeed = 1f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
+    public float baseGlobalSpeed = 3f;
+    public float globalSpeed = 3f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
 	public float targetGlobalSpeed = 8f;
     public float baseTargetGlobalSpeed = 8f;
+    public bool unlimitedTargetSpeed = false;
+    public float baseAcceleration = .3f;
     public float acceleration = .3f;
+    public float speedUponCrash = 1.5f;
+    public float baseSpeedUponCrash = 1.5f;
 
-	public List<PowerupBase> PowerUps = new List<PowerupBase>();
+    public float additionalSpeedFromAdrenaline = 0;
+    public float skokLeft = 0;
+    public float skokSpeed = 0;
+
+
+
+    public List<PowerupBase> PowerUps = new List<PowerupBase>();
+
+
 
 	[Signal] public delegate void GlobalSpeedChangedEventHandler(float newSpeed); //observer
 	[Signal] public delegate void StopNPCSEventHandler(bool stop); //observer opet
 
 
+    private void SetupSkinmodel()
+    {
+        
+        var scene = ResourceLoader.Load<PackedScene>(Autoload.Instance.SkinPath);
+        if (scene == null)
+        {
+            return;
+        }
+        var inst = scene.Instantiate<Node3D>();
+        AddChild(inst);
+        inst.Name = "Model";
+        inst.RotationDegrees = new Vector3(0, 90, 0);
+        inst.Scale = new Vector3(0.2f, 0.2f, 0.2f);
+        UnshadeModels.SetUnshaded(inst);
+
+        var ap = ResourceLoader.Load<PackedScene>("res://Modeli/Skinovi/AnimationPlayerForPlayer.tscn");
+        var apinst = ap.Instantiate<AnimationPlayer>();
+        inst.AddChild(apinst);
+        animPlayer = apinst;
+    }
+
     public override void _Ready()
     {
         instance = this;
         DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
+        cam = GetParent().FindChild("Camera3D") as Camera3D;
         KmSplashtext = GetParent().FindChild("KmSplashtext") as Label;
         InvincibilityTimer = FindChild("InvincibilityTimer") as Timer;
 		InvincibilityTimer.Timeout += UnInvincible;
         NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
-		NPCCollisionDetector.BodyEntered += CrashIntoNPC;
+        NPCProximityDetector = FindChild("NPCProximityDetector") as Area3D;
+        NPCCollisionDetector.BodyEntered += CrashIntoNPC;
+        NPCProximityDetector.BodyExited += OnLeaveProximity;
 
-		//PowerUps.Add(GD.Load<Pistaljka>("res://PowerupResources/PistaljkaPowerup.tres"));
+        SetupSkinmodel();
 
+        animPlayer.AnimationFinished += AnimChange;
+        animPlayer.Play("Run");
     }
 
 
     public override void _Process(double delta)
     {
-		if (Input.IsActionJustPressed("Pistaljka") && PowerUps.OfType<Pistaljka>().Any()) //i proveri jel je imas lol
+		if (Input.IsActionJustPressed("Pistaljka") && PowerUps.OfType<Pistaljka>().Any())
 			Pistaljka();
+        if (Input.IsActionJustPressed("Skok") && PowerUps.OfType<Skok>().Any())
+            Jump();
+        if (Input.IsActionJustPressed("ui_cancel"))
+            GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
     }
 
     public override void _PhysicsProcess(double delta)
 	{
-		//if (globalSpeed != targetGlobalSpeed) //ubrzaj ako si spor
-		//{
-			if (globalSpeed < targetGlobalSpeed)
-			{
-				globalSpeed = Math.Clamp(globalSpeed + (float)delta * acceleration, 0, targetGlobalSpeed);
-            }
-			else
-			{
-				globalSpeed += (float)delta * acceleration / 20f;
-            }
-            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed); //might aswell change this to just be physicsprocess in all
-        //}
+		if (baseGlobalSpeed < targetGlobalSpeed)
+		{
+            baseGlobalSpeed = Math.Clamp(baseGlobalSpeed + (float)delta * acceleration * (skokSpeed / 4 + 1), 0, targetGlobalSpeed);
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
+        }
+		else if (unlimitedTargetSpeed)
+		{
+            baseGlobalSpeed += (float)delta * acceleration / 10f * (skokSpeed/10+1);
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
+        }
 
-		if (Input.IsActionPressed("ui_select"))
-			GetTree().ReloadCurrentScene();
+		//if (Input.IsActionPressed("ui_select"))
+		//	GetTree().ReloadCurrentScene(); ////////////RESET MAPE KAD KLIKNES SPACE, DEBUG
 
 
 		Vector3 velocity = Velocity;
 
-		// Get the input direction and handle the movement/deceleration.
-		// As good practice, you should replace UI actions with custom gameplay actions.
 		Vector2 inputDir = Input.GetVector("ui_down", "ui_up", "ui_left", "ui_right");
 		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
 		if (direction != Vector3.Zero)
@@ -89,39 +135,96 @@ public partial class Player : CharacterBody3D
 			velocity.Z = Mathf.MoveToward(Velocity.Z, 0, cStrafeSpeed);
 		}
 
-		Velocity = velocity;
 
-		timeSinceCrash += delta;
 
-		string tmp = "\npowerups: \n";
-        foreach (var item in PowerUps)
+        if (additionalSpeedFromAdrenaline > 0)
         {
-			tmp += item.DisplayName + " , lvl:" + item.currentLevel + "\n";
+            additionalSpeedFromAdrenaline = Math.Max(additionalSpeedFromAdrenaline - (float)delta / 2, 0);
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
         }
 
-		if (!STOP)
-		{
-			MoveAndSlide();
-			DistanceTraveled += delta * globalSpeed * 10;
-		}
-		DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() + 
-			"\nspeed: "+ Math.Floor(globalSpeed).ToString() + 
-			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() + tmp ;
 
-		if (DistanceTraveled >= 1000)
+        if (skokLeft != 0)
+        {
+            skokLeft = Math.Max(0, skokLeft - (float)delta);
+            velocity.Z *= 0.2f; ////sporiji strafe tokom skoka
+            velocity.X = 0;
+        }
+        else if (skokSpeed != 0)
+        {
+            skokSpeed = 0;
+            animPlayer.Play("Skoka_End");
+        }
+
+        globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
+        Velocity = velocity;
+
+        timeSinceCrash += delta;
+
+        MoveAndSlide();
+
+        var p = cam.Position;
+        cam.Position = new Vector3(p.X, p.Y, Position.Z / 5);
+
+		DistanceTraveled += delta * globalSpeed * 10;
+
+
+        //DEBUG TEKST
+        string tmp = "\npowerups: \n";
+        foreach (var item in PowerUps)
+        {
+            tmp += item.DisplayName + " , lvl:" + item.currentLevel + "\n";
+        }
+        DistanceLabel.Text = "dist: " + Math.Floor(DistanceTraveled).ToString() + 
+			"\nspeed: "+ Math.Round(globalSpeed, 2).ToString() + "/" + targetGlobalSpeed + "\nacc:" + acceleration +  
+			"\nnpc count: "+ GetParent().FindChild("NPCSpawner").GetChildCount() + tmp ;
+        ///////
+        ///
+
+
+        if (animPlayer.CurrentAnimation == "Run")
+            animPlayer.SpeedScale = globalSpeed / 6f;
+        else
+            animPlayer.SpeedScale = 1;
+
+        if (DistanceTraveled >= 1000)
 			PredjiKilometar();
-	}
+
+    }
 
     public void CrashIntoNPC(Node3D other)
     {
-        if (!invincible)
+        if (!invincible && globalSpeed > runGranica)
         {
             timeSinceCrash = 0;
-            //PLAY ANIAMTION
-            globalSpeed = 1;
+            animPlayer.Play("Collision");
+            baseGlobalSpeed = Math.Max(0, speedUponCrash);
+            if (skokSpeed != 0)
+            {
+                skokLeft = 0;
+                skokSpeed = 0;
+                if (PowerUps.OfType<Bandazer>().Any())
+                    baseGlobalSpeed = Bandazer.speedUponCrashBoost[PowerUps.OfType<Bandazer>().First().currentLevel - 1] / 2;
+                else
+                    baseGlobalSpeed = 0;
+            }
             (other as Npc).CrashIntoPlayer();
             InvincibilityTimer.Start();
             invincible = true;
+            additionalSpeedFromAdrenaline = 0;
+        }
+    }
+
+    private void AnimChange(StringName animThatFinished)
+    {
+        switch (animThatFinished)
+        {
+            case "Skoka_Start":
+                animPlayer.Play("Skoka_End");
+                break;
+            default:
+                animPlayer.Play("Run");
+                break;
         }
     }
 
@@ -165,25 +268,59 @@ public partial class Player : CharacterBody3D
         }
     }
 
-	public void StopResumeNPCs()
-	{
-		STOP = !STOP;
-		EmitSignal(SignalName.StopNPCS, STOP);
-	}
+
+	/// ///////// POWERUPS
 
 	public void RefreshPowerups()
 	{
+        speedUponCrash = 1.5f;
+        if (PowerUps.OfType<Pistaljka>().Any())
+        {
+            //pokazi dugme za pistaljku
+        }
+        if (PowerUps.OfType<Adrenalin>().Any())
+        {
+            NPCProximityDetector.Monitoring = true;
+            speedUponCrash -= PowerUps.OfType<Adrenalin>().First().currentLevel * 0.35f;
+        }
+        if (PowerUps.OfType<VazdusniDjonovi>().Any())
+        {
+            targetGlobalSpeed = baseTargetGlobalSpeed + VazdusniDjonovi.maxSpeedBoost[PowerUps.OfType<VazdusniDjonovi>().First().currentLevel-1];
+            acceleration = baseAcceleration + VazdusniDjonovi.accelerationBoost[PowerUps.OfType<VazdusniDjonovi>().First().currentLevel-1];
+            if (PowerUps.OfType<VazdusniDjonovi>().First().currentLevel >= 3)
+            {
+                unlimitedTargetSpeed = true;
+            }
+        }
+        if (PowerUps.OfType<Bandazer>().Any())
+        {
+            speedUponCrash = baseSpeedUponCrash + Bandazer.speedUponCrashBoost[PowerUps.OfType<Bandazer>().First().currentLevel - 1];
+        }
 
-	}
+    }
 
 	public void Jump()
 	{
-
-	}
+        if (skokLeft == 0 && globalSpeed > runGranica)
+        {
+            skokLeft = 1f;
+            skokSpeed = PowerUps.OfType<Skok>().FirstOrDefault().GetAdequateBoost();
+            animPlayer.Play("Skoka_Start");
+        }
+    }
 
 	public void Pistaljka()
 	{
 		//play sound
-		NpcSpawner.Instance.Pistaljka();
+		NpcSpawner.Instance.Pistaljka(PowerUps.OfType<Pistaljka>().FirstOrDefault().currentLevel);
 	}
+
+	public void OnLeaveProximity(Node3D other) //adrenialine
+    {
+        if (other.GetType() == typeof(Npc) && baseGlobalSpeed > runGranica) 
+        {
+            //PLAY SOUND
+            additionalSpeedFromAdrenaline = PowerUps.OfType<Adrenalin>().FirstOrDefault().GetAdequateBoost();
+        }
+    }
 }

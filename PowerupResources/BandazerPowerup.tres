@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Bandazer" format=3 uid="uid://bp0xwws36log5"]
+
+[ext_resource type="Script" uid="uid://chleq3vyqdl8r" path="res://Skripte/Power ups/Bandazer.cs" id="1_nssir"]
+
+[resource]
+script = ExtResource("1_nssir")
+DisplayName = "Bandaze"
+maxLevel = 3
+metadata/_custom_type_script = "uid://chleq3vyqdl8r"

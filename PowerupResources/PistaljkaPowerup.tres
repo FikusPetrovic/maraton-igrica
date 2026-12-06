@@ -5,4 +5,6 @@
 [resource]
 script = ExtResource("1_0jlfv")
 DisplayName = "Pistaljka"
+Description = "Duvanjem u pistaljku rastrgnes ljude ispred sebe i stvoris prolaz."
+maxLevel = 3
 metadata/_custom_type_script = "uid://dbqp4qvh62jkf"

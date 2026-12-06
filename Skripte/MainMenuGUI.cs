@@ -1,4 +1,5 @@
 using Godot;
+using MaratonIgrica.Skripte;
 using System;
 
 public partial class MainMenuGUI : Control
@@ -8,15 +9,50 @@ public partial class MainMenuGUI : Control
     [Export] public Control changeSkinPage;
     [Export] public Control startGamePage;
     private Autoload.RunLength rl;
+    private Node3D model;
 
     public override void _Ready()
 	{
         ChangeToMain();
-	}
+        if (Autoload.Instance.SkinPath == null)
+            SelectSkin("res://Modeli/Skinovi/Maratonac1_BezAnimacija.glb");
+        else
+            SelectSkin(Autoload.Instance.SkinPath);
+    }
 
+    public void SelectSkin(string path)
+    {
+        if (model != null)
+        {
+            model.QueueFree();
+            model = null;
+        }
 
+        Autoload.Instance.SkinPath = path;
 
-	public void ChangeToMain()
+        var scene = ResourceLoader.Load<PackedScene>(path);
+        if (scene == null)
+        {
+            return;
+        }
+        var inst = scene.Instantiate<Node3D>();
+        GetParent().CallDeferred(Node.MethodName.AddChild, inst);
+        inst.Name = "Model";
+        inst.Position = new Vector3(1.3f, -0.7f, -2);
+        inst.RotationDegrees = new Vector3(0, -20, 0);
+        inst.Scale = new Vector3(0.1f, 0.1f, 0.1f);
+        model = inst;
+
+        var ap = ResourceLoader.Load<PackedScene>("res://Modeli/Skinovi/AnimationPlayerForPlayer.tscn");
+        var apinst = ap.Instantiate<AnimationPlayer>();
+        inst.AddChild(apinst);
+        apinst.Play("Idle");
+        UnshadeModels.SetUnshaded(inst);
+    }
+
+    
+    
+    public void ChangeToMain()
 	{
 		mainPage.Show();
 		optionsPage.Hide();
@@ -63,7 +99,6 @@ public partial class MainMenuGUI : Control
 
     public void SkinSelect()
     {
-        //CHANGE SKINS LOGIC
         ChangeToMain();
     }
 

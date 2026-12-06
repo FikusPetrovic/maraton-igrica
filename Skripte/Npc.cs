@@ -4,8 +4,8 @@ using System;
 public partial class Npc : CharacterBody3D
 {
 	private float strafeSpeed = 7.0f;
-	public float ownSpeed = 0f;
-    public float targetOwnSpeed = 1f;
+	public float ownSpeed = 2f;
+    public float targetOwnSpeed = 3f; //NE RACUNA SE OVDE
 	private float acceleration = .5f;
     public int widthOfLane = 7;
 
@@ -67,14 +67,14 @@ public partial class Npc : CharacterBody3D
         }
     }
 
-	public void Pistaljka()
+	public void DoPistaljka(int level)
     {
         ChangeDirectionTimer.WaitTime = .3;
         ChangeDirectionTimer.Start();
 		
-        direction = new Vector3(1, 0, 1f * Math.Sign(Position.Z - player.Position.Z) * (50- Position.X + player.Position.X)/40);
+        direction = new Vector3(1, 0, 1f * Math.Sign(Position.Z - player.Position.Z) * Pistaljka.strafeMultiplier[level-1]* Math.Max((60 - Position.X + player.Position.X) / Pistaljka.distanceMultiplier[level - 1],0));
 		if (direction.Z == 0) {
-            direction = new Vector3(1, 0, 1f * (50 - Position.X + player.Position.X) / 40);
+            direction = new Vector3(1, 0, 1f * Math.Max((60 - Position.X + player.Position.X) / 50, 0));
         }
 
     }
@@ -98,7 +98,7 @@ public partial class Npc : CharacterBody3D
 		Velocity = velocity;
 		MoveAndSlide();
 
-		if (Position.X < -35 || Position.X > 51) //ubij kad ode van ekrana
+		if (Position.X < -35 || Position.X > 81) //ubij kad ode van ekrana
 			QueueFree();
 
 		Position = new Vector3(Position.X, Position.Y, Math.Clamp(Position.Z, -widthOfLane, widthOfLane));

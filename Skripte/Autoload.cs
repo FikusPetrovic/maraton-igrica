@@ -4,6 +4,7 @@ using System;
 public partial class Autoload : Node //singleton
 {
     public static Autoload Instance { get; private set; }
+    public string SkinPath;
     
     public enum RunLength
     {

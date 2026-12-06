@@ -15,12 +15,11 @@ public partial class DraftButton : Button
 	public void PutPowerup(PowerupBase p)
 	{
 		powerup = p;
-		Text = powerup.DisplayName.ToString();
+		Text = powerup.DisplayName + ": " + powerup.Description;
 	}
 
 	public void PickThis()
 	{
-		GD.Print("IPICKED " + powerup);
 		(GetParent() as PowerupDraft).PickDraft(powerup, alreadyOwned);
 	}
 }

@@ -39,10 +39,16 @@ public partial class PowerupDraft : Control
 
     public void ShowDraft()
 	{
-        Show();
-        Player.instance.StopResumeNPCs();
+
         var playerPowerups = new List<PowerupBase>(Player.instance.PowerUps);
         playerPowerups.RemoveAll(item => item != null && item.maxLevel == item.currentLevel);
+
+        if (playerPowerups.Count + NewPowerUps.Count == 0)
+        {
+            return;
+        }
+        Show();
+        GetTree().Paused = true;
 
         int j = 0;
         for (int i = 0; i < 2; i++)
@@ -75,7 +81,7 @@ public partial class PowerupDraft : Control
 
     public void PickDraft(PowerupBase power, bool owned)
     {
-        Player.instance.StopResumeNPCs();
+        GetTree().Paused = false;
         if (owned)
         {
             Player.instance.PowerUps.Find(p => p != null && p.GetType() == power.GetType()).currentLevel++;

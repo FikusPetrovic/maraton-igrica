@@ -6,7 +6,7 @@ public partial class NpcSpawner : Node
 {
 	[Export] public PackedScene npcPrefab;
 	public static NpcSpawner Instance; //OPET SINGLETON
-	public int wantedNPCS = 20;
+	public int wantedNPCS = 40;
 	private Random r = new Random();
 	private Timer respawnTimer;
 
@@ -19,7 +19,6 @@ public partial class NpcSpawner : Node
 		respawnTimer.Timeout += TrySpawning;
 		PopulateAtStart();
         Instance = this;
-        Player.instance.StopNPCS += StartStopAI;
     }	
 
 
@@ -30,16 +29,21 @@ public partial class NpcSpawner : Node
         {
             var npc = npcPrefab.Instantiate();
             (npc as Npc).widthOfLane = widthOfLane;
-            (npc as Node3D).Position = new Vector3(r.Next(35), 1, r.Next(widthOfLane * 2 + 1) - widthOfLane);
+			while (true)
+            {
+                (npc as Node3D).Position = new Vector3(r.Next(50), 1, r.Next(widthOfLane * 2 + 1) - widthOfLane);
+				if ((npc as Node3D).Position.X > 5 || Math.Abs((npc as Node3D).Position.Z) > 2)
+					break;
+			}
             AddChild(npc);
         }
     }
 
-	public void Pistaljka()
+	public void Pistaljka(int level)
 	{
         foreach (var npc in GetChildren())         {
 			if (npc.GetType() == typeof(Npc))
-				(npc as Npc).Pistaljka();         }
+				(npc as Npc).DoPistaljka(level);         }
     }
 
 
@@ -58,15 +62,10 @@ public partial class NpcSpawner : Node
 	private void SpawnNpc()
 	{
         var npc = npcPrefab.Instantiate();
-        (npc as Node3D).Position = new Vector3(40 + r.Next(11), 1, r.Next(widthOfLane * 2 + 1) - widthOfLane);
+        (npc as Node3D).Position = new Vector3(60 + r.Next(20), 1, r.Next(widthOfLane * 2 + 1) - widthOfLane);
         AddChild(npc);
         (npc as Npc).widthOfLane = widthOfLane;
         (npc as Npc).IzracunajTargetOwnSpeed();
-    }
-
-	private void StartStopAI(bool stop)
-	{
-        ProcessMode = stop ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="VazdusniDjonovi" format=3 uid="uid://djhkw5swr470f"]
+
+[ext_resource type="Script" uid="uid://btv6l2gvgtich" path="res://Skripte/Power ups/VazdusniDjonovi.cs" id="1_qs0a3"]
+
+[resource]
+script = ExtResource("1_qs0a3")
+DisplayName = "Vazdusni Djonovi"
+Description = "Sporiji acceleration, veci max speed, na max levelu nema max speed"
+maxLevel = 3
+metadata/_custom_type_script = "uid://btv6l2gvgtich"

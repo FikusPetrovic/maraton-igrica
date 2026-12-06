@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bh3jfw01mfuyt"]
 
 [ext_resource type="Script" uid="uid://d06qjxqi1vx7k" path="res://Skripte/MainMenuGUI.cs" id="1_5kvvq"]
+[ext_resource type="Script" uid="uid://cwdweq2idlf30" path="res://Skripte/SkinButton.cs" id="2_vowho"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
 font_size = 174
@@ -26,6 +27,7 @@ text = "MARATON D GEJM"
 label_settings = SubResource("LabelSettings_8twhp")
 
 [node name="MainPage" type="Control" parent="GUI" unique_id=685117981]
+visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -91,7 +93,6 @@ text = "go bek"
 expand_icon = true
 
 [node name="cejndz skin" type="Control" parent="GUI" unique_id=1202761056]
-visible = false
 anchors_preset = 0
 offset_right = 40.0
 offset_bottom = 40.0
@@ -105,6 +106,26 @@ offset_bottom = 1047.0
 text = "select
 "
 expand_icon = true
+
+[node name="Button" type="Button" parent="GUI/cejndz skin" unique_id=926934302]
+layout_mode = 0
+offset_left = 99.0
+offset_top = 533.0
+offset_right = 294.0
+offset_bottom = 689.0
+text = "MARATONAK"
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/Maratonac1_BezAnimacija.glb"
+
+[node name="Button2" type="Button" parent="GUI/cejndz skin" unique_id=287654705]
+layout_mode = 0
+offset_left = 356.0
+offset_top = 551.0
+offset_right = 551.0
+offset_bottom = 707.0
+text = "KLAUDIJ"
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/Klaudije.glb"
 
 [node name="startPage" type="Control" parent="GUI" unique_id=1397935191]
 visible = false
@@ -166,6 +187,8 @@ offset_right = 1568.0
 offset_bottom = 628.0
 text = "beskonacno"
 expand_icon = true
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1465613824]
 
 [connection signal="pressed" from="GUI/MainPage/START" to="GUI" method="ChangeToStartGame"]
 [connection signal="pressed" from="GUI/MainPage/OPTS" to="GUI" method="ChangeToOptions"]

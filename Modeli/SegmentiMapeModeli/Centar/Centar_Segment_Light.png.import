@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cdwrlqa445ofx"
-path.s3tc="res://.godot/imported/1000_F_740100282_p8nGoMa4vhdXixMOKSaMQTQUMrujTdBD-790565200.jpg-871e0c491dd76cb92d56d5905c1ebf96.s3tc.ctex"
+uid="uid://fr2gfm32028l"
+path.s3tc="res://.godot/imported/Centar_Segment_Light.png-6a1be3483dc95586c101a1e5036012ba.s3tc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,14 +11,14 @@ metadata={
 
 [deps]
 
-source_file="res://Teksture/1000_F_740100282_p8nGoMa4vhdXixMOKSaMQTQUMrujTdBD-790565200.jpg"
-dest_files=["res://.godot/imported/1000_F_740100282_p8nGoMa4vhdXixMOKSaMQTQUMrujTdBD-790565200.jpg-871e0c491dd76cb92d56d5905c1ebf96.s3tc.ctex"]
+source_file="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_Light.png"
+dest_files=["res://.godot/imported/Centar_Segment_Light.png-6a1be3483dc95586c101a1e5036012ba.s3tc.ctex"]
 
 [params]
 
 compress/mode=2
 compress/high_quality=false
-compress/lossy_quality=0.78
+compress/lossy_quality=0.7
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1

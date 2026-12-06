@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Skok" format=3 uid="uid://bqq82j28o136r"]
+
+[ext_resource type="Script" uid="uid://ce1743v1jpa3w" path="res://Skripte/Power ups/Skok.cs" id="1_fowxi"]
+
+[resource]
+script = ExtResource("1_fowxi")
+DisplayName = "Skok"
+Description = "Aj skoka"
+maxLevel = 3
+metadata/_custom_type_script = "uid://ce1743v1jpa3w"

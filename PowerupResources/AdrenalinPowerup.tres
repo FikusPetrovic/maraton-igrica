@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="Adrenalin" format=3 uid="uid://cv6yy1jt02jdv"]
+
+[ext_resource type="Script" uid="uid://dcpkrrxhes57s" path="res://Skripte/Power ups/Adrenalin.cs" id="1_a0gpt"]
+
+[resource]
+script = ExtResource("1_a0gpt")
+DisplayName = "Adrenalin"
+Description = "Dobijas privremeno ubrzanje pri bliskim susretima, ali sudari te vise kostaju."
+maxLevel = 3
+metadata/_custom_type_script = "uid://dcpkrrxhes57s"
