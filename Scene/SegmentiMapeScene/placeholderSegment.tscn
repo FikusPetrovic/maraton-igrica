@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://beiwnnk26ml65"]
 
-[ext_resource type="Texture2D" uid="uid://cdwrlqa445ofx" path="res://Teksture/1000_F_740100282_p8nGoMa4vhdXixMOKSaMQTQUMrujTdBD-790565200.jpg" id="1_gis6x"]
-[ext_resource type="Script" uid="uid://d2wfhmvsf4xy1" path="res://Skripte/EnvironmentSegment.cs" id="2_hkb0x"]
+[ext_resource type="Texture2D" uid="uid://cdwrlqa445ofx" path="res://Teksture/placeholder.jpg" id="1_gis6x"]
+[ext_resource type="Script" uid="uid://d2wfhmvsf4xy1" path="res://Skripte/InGame/EnvironmentSegment.cs" id="2_hkb0x"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q0da8"]
 albedo_texture = ExtResource("1_gis6x")

@@ -1,6 +1,7 @@
 using Godot;
 using MaratonIgrica.Skripte;
 using System;
+using System.Threading.Tasks.Sources;
 
 public partial class MainMenuGUI : Control
 {
@@ -8,6 +9,7 @@ public partial class MainMenuGUI : Control
     [Export] public Control optionsPage;
     [Export] public Control changeSkinPage;
     [Export] public Control startGamePage;
+    [Export] public Leaderboard leaderboard;
     private Autoload.RunLength rl;
     private Node3D model;
 
@@ -38,8 +40,8 @@ public partial class MainMenuGUI : Control
         var inst = scene.Instantiate<Node3D>();
         GetParent().CallDeferred(Node.MethodName.AddChild, inst);
         inst.Name = "Model";
-        inst.Position = new Vector3(1.3f, -0.7f, -2);
-        inst.RotationDegrees = new Vector3(0, -20, 0);
+        inst.Position = new Vector3(-1.6f, -0.7f, -2);
+        inst.RotationDegrees = new Vector3(0, 40, 0);
         inst.Scale = new Vector3(0.1f, 0.1f, 0.1f);
         model = inst;
 
@@ -51,6 +53,8 @@ public partial class MainMenuGUI : Control
     }
 
     
+    
+
     
     public void ChangeToMain()
 	{

@@ -27,6 +27,7 @@ public partial class Player : CharacterBody3D
 	private bool invincible;
 
 	public double timeSinceCrash; //curently useless
+    public double elapsedRunTime;
 
     public float baseGlobalSpeed = 3f;
     public float globalSpeed = 3f; //kolko brzo se krece igrac u realnom svetu, ne gledajuci ovaj player input
@@ -160,6 +161,7 @@ public partial class Player : CharacterBody3D
         Velocity = velocity;
 
         timeSinceCrash += delta;
+        elapsedRunTime += delta;
 
         MoveAndSlide();
 
@@ -248,9 +250,10 @@ public partial class Player : CharacterBody3D
 				case 1:
 					break;
 
-				case 21:
-					QueueFree();
-					break;
+				case 2: //treba da bude 21
+                    SubmitRunToLeaderboard();
+                    GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
+                    break;
 			}
         }
         else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton)
@@ -322,5 +325,17 @@ public partial class Player : CharacterBody3D
             //PLAY SOUND
             additionalSpeedFromAdrenaline = PowerUps.OfType<Adrenalin>().FirstOrDefault().GetAdequateBoost();
         }
+    }
+
+
+
+    public void SubmitRunToLeaderboard()
+    {
+        string runType = Autoload.Instance.runLength.ToString().ToLower(); //polumaraton / maraton / endless
+        double runTime = elapsedRunTime;
+        string nickname = Autoload.Instance.Nickname;
+        //nz jel ti treba irl timestamp isto da prosledim, ako treba dodaj sam ovde
+
+        // --OVDE SUBMITUJ RUN NA DATABASE-- //
     }
 }

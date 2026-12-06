@@ -5,7 +5,8 @@ public partial class Autoload : Node //singleton
 {
     public static Autoload Instance { get; private set; }
     public string SkinPath;
-    
+    public string Nickname;
+
     public enum RunLength
     {
         Polumaraton,

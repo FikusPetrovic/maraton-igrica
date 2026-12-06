@@ -9,10 +9,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\power ups\\pistaljka.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\power ups\\pistaljka.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -22,23 +18,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 0,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "Player.cs",
-              "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Player.cs",
-              "RelativeDocumentMoniker": "Skripte\\Player.cs",
-              "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Player.cs",
-              "RelativeToolTip": "Skripte\\Player.cs",
-              "ViewState": "AgIAAJwAAAAAAAAAAAAowNAAAAAoAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-03T14:42:42.622Z",
-              "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
             {
               "$type": "Document",
               "DocumentIndex": 0,
@@ -64,7 +45,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T02:05:44.748Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

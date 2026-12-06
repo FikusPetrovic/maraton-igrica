@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://qcn2lu13wh24"]
 
-[ext_resource type="Script" uid="uid://c3v34lgi084su" path="res://Skripte/Player.cs" id="1_kelma"]
+[ext_resource type="Script" uid="uid://c3v34lgi084su" path="res://Skripte/InGame/Player.cs" id="1_kelma"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hymrb"]
 radius = 0.3
