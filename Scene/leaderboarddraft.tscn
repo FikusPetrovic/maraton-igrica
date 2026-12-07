@@ -1,0 +1,90 @@
+[gd_scene format=3 uid="uid://cc1hnf3so8g0f"]
+
+[ext_resource type="Script" uid="uid://8fiuo635du8o" path="res://Skripte/GUI/Leaderboard.cs" id="1_61iyt"]
+[ext_resource type="Script" uid="uid://b0nby72xsq03b" path="res://Skripte/GUI/LeaderboardFilterButton.cs" id="2_l0q80"]
+
+[node name="Leaderboard" type="Control" unique_id=360657481 node_paths=PackedStringArray("leaderboardText", "nextPageButton", "prevPageButton", "pageCounter")]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = 120.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 48.0
+script = ExtResource("1_61iyt")
+leaderboardText = NodePath("LEADERBORD")
+nextPageButton = NodePath("Button4")
+prevPageButton = NodePath("Button5")
+pageCounter = NodePath("PageCounter")
+
+[node name="Button4" type="Button" parent="." unique_id=453628354]
+layout_mode = 0
+offset_left = 1573.0
+offset_top = 842.0
+offset_right = 1638.0
+offset_bottom = 894.0
+text = ">"
+
+[node name="Button5" type="Button" parent="." unique_id=1601186903]
+layout_mode = 0
+offset_left = 1175.0
+offset_top = 844.0
+offset_right = 1240.0
+offset_bottom = 896.0
+text = "<"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1081136845]
+layout_mode = 0
+offset_left = 1161.0
+offset_top = 308.0
+offset_right = 1663.0
+offset_bottom = 908.0
+color = Color(0.7019608, 0.7019608, 0.7019608, 0.27058825)
+
+[node name="Button" type="Button" parent="." unique_id=64910411]
+layout_mode = 0
+offset_left = 1162.0
+offset_top = 921.0
+offset_right = 1323.0
+offset_bottom = 989.0
+text = "polumaraton
+"
+script = ExtResource("2_l0q80")
+filter = "polumaraton"
+
+[node name="Button2" type="Button" parent="." unique_id=1714760537]
+layout_mode = 0
+offset_left = 1335.0
+offset_top = 921.0
+offset_right = 1496.0
+offset_bottom = 989.0
+text = "maraton"
+script = ExtResource("2_l0q80")
+filter = "maraton"
+
+[node name="Button3" type="Button" parent="." unique_id=954624580]
+layout_mode = 0
+offset_left = 1507.0
+offset_top = 922.0
+offset_right = 1668.0
+offset_bottom = 990.0
+text = "endless
+"
+script = ExtResource("2_l0q80")
+filter = "endless"
+
+[node name="LEADERBORD" type="RichTextLabel" parent="." unique_id=327845661]
+layout_mode = 0
+offset_left = 1176.0
+offset_top = 321.0
+offset_right = 1639.0
+offset_bottom = 830.0
+text = "AFDSF"
+
+[node name="PageCounter" type="Label" parent="." unique_id=1181325440]
+layout_mode = 0
+offset_left = 1391.0
+offset_top = 856.0
+offset_right = 1478.0
+offset_bottom = 895.0
+text = "3/10"

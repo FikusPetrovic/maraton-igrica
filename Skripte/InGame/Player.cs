@@ -3,6 +3,7 @@ using MaratonIgrica.Skripte;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 public partial class Player : CharacterBody3D
 {
@@ -15,6 +16,7 @@ public partial class Player : CharacterBody3D
 	public int kmTraveled;
     private Label KmSplashtext;
     public static Player instance;
+    private Random rANDOMNESS = new Random();
 
     //private AnimationTree animTree;
     private AnimationPlayer animPlayer;
@@ -24,7 +26,9 @@ public partial class Player : CharacterBody3D
     private Area3D NPCCollisionDetector;
     private Area3D NPCProximityDetector;
     private Timer InvincibilityTimer;
-	private bool invincible;
+    private Timer PistaljkaTimer;
+    private bool invincible;
+    private int endlessLivesLeft = 5;
 
 	public double timeSinceCrash; //curently useless
     public double elapsedRunTime;
@@ -43,9 +47,11 @@ public partial class Player : CharacterBody3D
     public float skokLeft = 0;
     public float skokSpeed = 0;
 
+    public double timeToKorak = 1;
 
 
     public List<PowerupBase> PowerUps = new List<PowerupBase>();
+    [Export] public AudioStreamPlayer[] koraci;
 
 
 
@@ -53,12 +59,14 @@ public partial class Player : CharacterBody3D
 	[Signal] public delegate void StopNPCSEventHandler(bool stop); //observer opet
 
 
+    [Export] private TextureRect[] powerupIcons = new TextureRect[3];
+    [Export] private Label[] powerupLevels = new Label[3];
+    [Export] private TextureRect[] endlessHearts = new TextureRect[5];
     [Export] private bool DEBUG = false;
 
 
     private void SetupSkinmodel()
     {
-        
         var scene = ResourceLoader.Load<PackedScene>(Autoload.Instance.SkinPath);
         if (scene == null)
         {
@@ -82,9 +90,10 @@ public partial class Player : CharacterBody3D
         instance = this;
         DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
         cam = GetParent().FindChild("Camera3D") as Camera3D;
-        KmSplashtext = GetParent().FindChild("KmSplashtext") as Label;
+        KmSplashtext = GetParent().FindChild("KmSplashtext") as Label; 
         InvincibilityTimer = FindChild("InvincibilityTimer") as Timer;
-		InvincibilityTimer.Timeout += UnInvincible;
+        PistaljkaTimer = FindChild("PistaljkaTimer") as Timer;
+        InvincibilityTimer.Timeout += UnInvincible;
         NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
         NPCProximityDetector = FindChild("NPCProximityDetector") as Area3D;
         NPCCollisionDetector.BodyEntered += CrashIntoNPC;
@@ -94,6 +103,11 @@ public partial class Player : CharacterBody3D
 
         animPlayer.AnimationFinished += AnimChange;
         animPlayer.Play("Run");
+
+        RefreshPowerups();
+
+        if (Autoload.Instance.runLength != Autoload.RunLength.Endless)
+            (endlessHearts[0].GetParent() as Control).Hide();
     }
 
 
@@ -163,6 +177,7 @@ public partial class Player : CharacterBody3D
         {
             skokSpeed = 0;
             animPlayer.Play("Skoka_End");
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
         }
 
         globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
@@ -176,7 +191,7 @@ public partial class Player : CharacterBody3D
         var p = cam.Position;
         cam.Position = new Vector3(p.X, p.Y, Position.Z / 5);
 
-		DistanceTraveled += delta * globalSpeed * 10;
+		DistanceTraveled += delta * globalSpeed * 12;
 
 
         if (DEBUG)
@@ -197,6 +212,13 @@ public partial class Player : CharacterBody3D
         else
             animPlayer.SpeedScale = 1;
 
+        //timeToKorak -= delta * globalSpeed / 2;
+        if (timeToKorak < 0)
+        {
+            koraci[rANDOMNESS.Next(koraci.Count())].Play();
+            timeToKorak += 1;
+        }
+
         if (DistanceTraveled >= 1000)
 			PredjiKilometar();
 
@@ -206,6 +228,7 @@ public partial class Player : CharacterBody3D
     {
         if (!invincible && globalSpeed > runGranica)
         {
+            (FindChild("Sudar") as AudioStreamPlayer).Play();
             timeSinceCrash = 0;
             animPlayer.Play("Collision");
             baseGlobalSpeed = Math.Max(0, speedUponCrash);
@@ -222,6 +245,16 @@ public partial class Player : CharacterBody3D
             InvincibilityTimer.Start();
             invincible = true;
             additionalSpeedFromAdrenaline = 0;
+
+            if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+            {
+                endlessLivesLeft--;
+                endlessHearts[endlessLivesLeft].Hide();
+                if (endlessLivesLeft == 0)
+                {
+                    FinishRun();
+                }
+            }
         }
     }
 
@@ -231,6 +264,7 @@ public partial class Player : CharacterBody3D
         {
             case "Skoka_Start":
                 animPlayer.Play("Skoka_End");
+                (FindChild("SkokImpact") as AudioStreamPlayer).Play();
                 break;
             default:
                 animPlayer.Play("Run");
@@ -246,30 +280,40 @@ public partial class Player : CharacterBody3D
     public void PredjiKilometar()
     {
         DistanceTraveled -= 1000;
-        kmTraveled++;
-        KmSplashtext.Text = (kmTraveled + 1) + "km";
-        (KmSplashtext.FindChild("AnimationPlayer") as AnimationPlayer).Play("Fade");
+
 
         if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton)
         {
-            PowerupDraft.instance.ShowDraft();
             switch (kmTraveled)
 			{
-				case 1:
-					break;
-
-				case 21: //treba da bude 21
-                    SubmitRunToLeaderboard();
-                    GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
+				case 7:
+                    Autoload.Instance.currentArea = Autoload.Area.NBG;
                     break;
-			}
+
+                case 15:
+                    Autoload.Instance.currentArea = Autoload.Area.Kalis;
+                    break;
+
+                case 21:
+                    FinishRun();
+                    return;
+            }
         }
         else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton)
         {
             switch (kmTraveled)
             {
+                case 14:
+                    Autoload.Instance.currentArea = Autoload.Area.NBG;
+                    break;
+
+                case 30:
+                    Autoload.Instance.currentArea = Autoload.Area.Kalis;
+                    break;
+
                 case 42:
-                    QueueFree();
+                    FinishRun();
+                    return;
                     break;
             }
         }
@@ -277,6 +321,17 @@ public partial class Player : CharacterBody3D
         {
 
         }
+
+
+
+        kmTraveled++;
+
+        if (kmTraveled % 3 == 0)
+            PowerupDraft.instance.ShowDraft();
+        KmSplashtext.Text = (kmTraveled) + "km";
+        (KmSplashtext.FindChild("AnimationPlayer") as AnimationPlayer).Play("Fade");
+
+
     }
 
 
@@ -312,6 +367,23 @@ public partial class Player : CharacterBody3D
             speedUponCrash = baseSpeedUponCrash + Bandazer.speedUponCrashBoost[PowerUps.OfType<Bandazer>().First().currentLevel - 1];
         }
 
+
+        for (int i = 0; i < 3; i++)
+        {
+            if (i >= PowerUps.Count)
+            {
+                powerupIcons[i].Hide();
+                powerupLevels[i].Hide();
+            }
+            else
+            {
+                powerupIcons[i].Show();
+                powerupLevels[i].Show();
+                powerupIcons[i].Texture = PowerUps[i].Icon;
+                powerupLevels[i].Text = PowerUps[i].currentLevel.ToString();
+            }
+        }
+
     }
 
 	public void Jump()
@@ -321,14 +393,16 @@ public partial class Player : CharacterBody3D
             skokLeft = 1f;
             skokSpeed = PowerUps.OfType<Skok>().FirstOrDefault().GetAdequateBoost();
             animPlayer.Play("Skoka_Start");
+            (FindChild("Skoka") as AudioStreamPlayer).Play();
         }
     }
 
 	public void Pistaljka()
 	{
-        if (PowerUps.OfType<Pistaljka>().Any())
+        if (PowerUps.OfType<Pistaljka>().Any() && PistaljkaTimer.TimeLeft == 0)
         {
-            //play sound
+            PistaljkaTimer.Start();
+            (FindChild("Pistaljka") as AudioStreamPlayer).Play();
             NpcSpawner.Instance.Pistaljka(PowerUps.OfType<Pistaljka>().FirstOrDefault().currentLevel);
         }
 	}
@@ -339,12 +413,41 @@ public partial class Player : CharacterBody3D
         {
             //PLAY SOUND
             additionalSpeedFromAdrenaline = PowerUps.OfType<Adrenalin>().FirstOrDefault().GetAdequateBoost();
+            (FindChild("Adrenalin") as AudioStreamPlayer).Play();
         }
     }
 
+    public void FinishRun()
+    {
+
+        if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+        {
+            Autoload.Instance.runTimeSeconds = (int)DistanceTraveled + kmTraveled * 1000;
+            if (Autoload.Instance.runTimeSeconds > Autoload.Instance.highscoreendl)
+                Autoload.Instance.highscoreendl = Autoload.Instance.runTimeSeconds;
+        }
+        else
+        {
+            Autoload.Instance.runTimeSeconds = (int)Math.Floor(elapsedRunTime);
+            if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton &&
+                (Autoload.Instance.runTimeSeconds < Autoload.Instance.highscorepolu ||
+                Autoload.Instance.highscorepolu == 0)
+                )
+                Autoload.Instance.highscorepolu = Autoload.Instance.runTimeSeconds;
+            else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton &&
+                    (Autoload.Instance.runTimeSeconds < Autoload.Instance.highscorefull) ||
+                    Autoload.Instance.highscorefull == 0)
+                    Autoload.Instance.highscorefull = Autoload.Instance.runTimeSeconds;
+
+        }
+
+        Autoload.Instance.SaveProgress();
 
 
-    public void SubmitRunToLeaderboard()
+        Callable.From(() => GetTree().ChangeSceneToFile("res://Scene/FinishAnim.tscn")).CallDeferred();
+    }
+
+    /*public void SubmitRunToLeaderboard()
     {
         string runType = Autoload.Instance.runLength.ToString().ToLower(); //polumaraton / maraton / endless
         double runTime = elapsedRunTime;
@@ -352,5 +455,5 @@ public partial class Player : CharacterBody3D
         //nz jel ti treba irl timestamp isto da prosledim, ako treba dodaj sam ovde
 
         // --OVDE SUBMITUJ RUN NA DATABASE-- //
-    }
+    }*/
 }

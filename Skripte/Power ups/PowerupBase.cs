@@ -9,5 +9,5 @@ public partial class PowerupBase: Resource
     [Export] public Texture2D Icon;
 
     [Export] public int currentLevel = 0;
-    [Export] public int maxLevel = 1;
+    [Export] public int maxLevel = 3;
 }

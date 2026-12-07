@@ -9,23 +9,46 @@ public partial class MainMenuGUI : Control
     [Export] public Control optionsPage;
     [Export] public Control changeSkinPage;
     [Export] public Control startGamePage;
-    [Export] public Leaderboard leaderboard;
+    //[Export] public Leaderboard leaderboard;
     private Autoload.RunLength rl;
     private Node3D model;
 
+    [Export] public AnimatedSprite2D poluSprite;
+    [Export] public AnimatedSprite2D maraSprite;
+    [Export] public AnimatedSprite2D endSprite;
+    [Export] public Label poluHighscore;
+    [Export] public Label maraHighscore;
+    [Export] public Label endHighscore;
+
     private bool onMainScreenB4SkinSelect = true;
+
+    private void PlayClick()
+    {
+        (FindChild("ClickMenu") as AudioStreamPlayer).Play();
+    }
 
     public override void _Ready()
 	{
         ChangeToMain();
+
+        SelectMaraton();
+        Autoload.Instance.LoadProgress();
         if (Autoload.Instance.SkinPath == null)
-            SelectSkin("res://Modeli/Skinovi/Maratonac1_BezAnimacija.glb");
+            SelectSkin("res://Modeli/Skinovi/MaratonacMain_Export.glb");
         else
             SelectSkin(Autoload.Instance.SkinPath);
+
+        poluHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorepolu / 60).ToString()
+            + ":" + (Autoload.Instance.highscorepolu % 60).ToString();
+        maraHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorefull / 60).ToString()
+            + ":" + (Autoload.Instance.highscorefull % 60).ToString();
+        endHighscore.Text = "Najdalje: " + (Autoload.Instance.highscoreendl/1000).ToString() +
+            "." + (Autoload.Instance.highscoreendl % 1000).ToString() + "km";
     }
 
     public void SelectSkin(string path)
     {
+        PlayClick();
         if (model != null)
         {
             model.QueueFree();
@@ -52,6 +75,7 @@ public partial class MainMenuGUI : Control
         inst.AddChild(apinst);
         apinst.Play("Idle");
         UnshadeModels.SetUnshaded(inst);
+        Autoload.Instance.SaveProgress();
     }
 
     
@@ -60,7 +84,8 @@ public partial class MainMenuGUI : Control
     
     public void ChangeToMain()
 	{
-		mainPage.Show();
+        PlayClick();
+        mainPage.Show();
 		optionsPage.Hide();
 		changeSkinPage.Hide();
         startGamePage.Hide();
@@ -69,6 +94,7 @@ public partial class MainMenuGUI : Control
 
     public void ChangeToOptions()
     {
+        PlayClick();
         mainPage.Hide();
         optionsPage.Show();
         changeSkinPage.Hide();
@@ -77,6 +103,7 @@ public partial class MainMenuGUI : Control
 
     public void ChangeToSkin()
     {
+        PlayClick();
         if (mainPage.Visible)
             onMainScreenB4SkinSelect = true;
         else
@@ -89,6 +116,7 @@ public partial class MainMenuGUI : Control
     }
     public void ChangeToStartGame()
     {
+        PlayClick();
         mainPage.Hide();
         optionsPage.Hide();
         changeSkinPage.Hide();
@@ -98,22 +126,25 @@ public partial class MainMenuGUI : Control
     public void StartGame()
     {
         Autoload.Instance.runLength = rl;
-        GetTree().ChangeSceneToFile("res://Scene/testScena.tscn");
+        Autoload.Instance.currentArea = Autoload.Area.Centar;
+        GetTree().ChangeSceneToFile("res://Scene/StartAnim.tscn");
 
     }
 
     public void MaratonSajt()
     {
+        PlayClick();
         OS.ShellOpen("https://bgdmarathon.org/");
     }
 
 
     public void FinishChoosingSkin()
     {
+        PlayClick();
         if (onMainScreenB4SkinSelect)
             ChangeToMain();
         else
-            ChangeToStartGame();`
+            ChangeToStartGame();
     }
 
     public void ExitGame()
@@ -124,18 +155,27 @@ public partial class MainMenuGUI : Control
 
     public void SelectPolumaraton()
     {
+        PlayClick();
         rl = Autoload.RunLength.Polumaraton;
-        //sprite pokazi
+        maraSprite.Animation = "ne";
+        poluSprite.Animation = "da";
+        endSprite.Animation = "ne";
     }
     public void SelectMaraton()
     {
+        PlayClick();
         rl = Autoload.RunLength.Maraton;
-        //sprite pokazi
+        maraSprite.Animation = "da";
+        poluSprite.Animation = "ne";
+        endSprite.Animation = "ne";
     }
     public void SelectEndless()
     {
+        PlayClick();
         rl = Autoload.RunLength.Endless;
-        //sprite pokazi
+        maraSprite.Animation = "ne";
+        poluSprite.Animation = "ne";
+        endSprite.Animation = "da";
     }
 
 

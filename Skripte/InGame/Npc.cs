@@ -1,4 +1,5 @@
 using Godot;
+using MaratonIgrica.Skripte;
 using System;
 
 public partial class Npc : CharacterBody3D
@@ -16,6 +17,7 @@ public partial class Npc : CharacterBody3D
 	private Player player;
 	private float localSpeed;
 	Random r;
+    private AnimationPlayer animPlayer;
 
     public override void _Ready()
     {
@@ -30,12 +32,29 @@ public partial class Npc : CharacterBody3D
 		IzracunajTargetOwnSpeed();
 		GlobalSpeedChange(player.globalSpeed);
 		ChangeDir();
-
-		//i have three variables for my npc movement: globalSpeed (the speed of the player), ownSpeed(constant, speed of npc), localSpeed(total speed of npc with those two combined)
-		//the npc should be moving negatively while players speed is 5(max) but positively while its 1(min). tell me how i should set up those values
     }
 
-	public void IzracunajTargetOwnSpeed()
+    public void SetupSkinmodel(PackedScene scene)
+    {
+        if (scene == null)
+        {
+            return;
+        }
+        var inst = scene.Instantiate<Node3D>();
+        AddChild(inst);
+        inst.Name = "Model";
+        inst.RotationDegrees = new Vector3(0, 90, 0);
+        inst.Scale = new Vector3(0.175f, 0.175f, 0.175f);
+        UnshadeModels.SetUnshaded(inst);
+
+        var ap = ResourceLoader.Load<PackedScene>("res://Modeli/Skinovi/AnimationPlayerForPlayer.tscn");
+        var apinst = ap.Instantiate<AnimationPlayer>();
+        inst.AddChild(apinst);
+        animPlayer = apinst;
+        apinst.Play("Run");
+    }
+
+    public void IzracunajTargetOwnSpeed()
 	{
 		targetOwnSpeed = (float)(1 + r.NextDouble() * 4);
 
@@ -102,5 +121,8 @@ public partial class Npc : CharacterBody3D
 			QueueFree();
 
 		Position = new Vector3(Position.X, Position.Y, Math.Clamp(Position.Z, -widthOfLane, widthOfLane));
-	}
+
+
+            //animPlayer.SpeedScale = localSpeed / 6f;
+    }
 }

@@ -1,14 +1,65 @@
 [gd_scene format=3 uid="uid://bh3jfw01mfuyt"]
 
 [ext_resource type="Script" uid="uid://d06qjxqi1vx7k" path="res://Skripte/GUI/MainMenuGUI.cs" id="1_5kvvq"]
-[ext_resource type="Script" uid="uid://8fiuo635du8o" path="res://Skripte/GUI/Leaderboard.cs" id="2_rv1bs"]
+[ext_resource type="Texture2D" uid="uid://dhw1aulqpn74y" path="res://Teksture/GUI/menus/SKIN.png" id="2_ebm2f"]
 [ext_resource type="Script" uid="uid://cwdweq2idlf30" path="res://Skripte/GUI/SkinButton.cs" id="2_vowho"]
-[ext_resource type="Script" uid="uid://b0nby72xsq03b" path="res://Skripte/GUI/LeaderboardFilterButton.cs" id="3_tfeq1"]
+[ext_resource type="Texture2D" uid="uid://ctoupuiov3j3l" path="res://Teksture/GUI/menus/IZADJI(1).png" id="3_as2tk"]
+[ext_resource type="Texture2D" uid="uid://deyg23r6dexi1" path="res://Teksture/GUI/menus/igraj.png" id="4_gdgxt"]
 [ext_resource type="Texture2D" uid="uid://568jhnvsll5y" path="res://Teksture/GUI/beogradskimaratonaclogo.png" id="5_tafl8"]
+[ext_resource type="Texture2D" uid="uid://c3i74gm788uke" path="res://Teksture/GUI/bg.jpg" id="6_4aexr"]
+[ext_resource type="Texture2D" uid="uid://ryxjgl4ilqno" path="res://Teksture/GUI/menus/yavrsi(1).png" id="6_as2tk"]
+[ext_resource type="Texture2D" uid="uid://dgtyjx5cix4h4" path="res://Teksture/GUI/menus/kreni.png" id="7_gdgxt"]
+[ext_resource type="Texture2D" uid="uid://dfs6sgxdqh053" path="res://Teksture/GUI/skinikonice/MainM_Ikonica.png" id="7_qnf1y"]
+[ext_resource type="Texture2D" uid="uid://dvkpv6ef4ce2a" path="res://Teksture/GUI/menus/nazad.png" id="8_87pbh"]
+[ext_resource type="Texture2D" uid="uid://dcldl33obc666" path="res://Teksture/GUI/skinikonice/MainF_Ikonica.png" id="9_ova86"]
+[ext_resource type="Texture2D" uid="uid://bu5p7ybgjn7wy" path="res://Teksture/GUI/menus/tezina.png" id="9_t2xnv"]
+[ext_resource type="Texture2D" uid="uid://bvg4rgn7bflv0" path="res://Teksture/GUI/menus/da.png" id="10_ls1j4"]
+[ext_resource type="Texture2D" uid="uid://cs6lub5wuarsj" path="res://Teksture/GUI/skinikonice/Stand_Ikonica.png" id="10_ywoeu"]
+[ext_resource type="Texture2D" uid="uid://bf3jp88130qw6" path="res://Teksture/GUI/menus/ne.png" id="11_dgdwf"]
+[ext_resource type="Texture2D" uid="uid://h2wxgx2h1nw4" path="res://Teksture/GUI/skinikonice/Bolt_Ikonica.png" id="11_o2lxd"]
+[ext_resource type="FontFile" uid="uid://d2l54l5rfunwm" path="res://Teksture/GUI/BetterVCR 25.09.ttf" id="12_dgdwf"]
+[ext_resource type="Texture2D" uid="uid://bap8mqeybfr50" path="res://Teksture/GUI/skinikonice/Hamlet_Ikonica.png" id="12_ycfrx"]
+[ext_resource type="Texture2D" uid="uid://b5ewawiqox6uu" path="res://Teksture/GUI/skinikonice/Klaudije_Ikonica.png" id="13_ag0hi"]
+[ext_resource type="Texture2D" uid="uid://qlboudnniqu2" path="res://Teksture/GUI/skinikonice/Marble_Ikonica.png" id="14_nxs3b"]
+[ext_resource type="AudioStream" uid="uid://c2p3lq38tvkcl" path="res://ZVUCI/click_menu.wav" id="22_nxs3b"]
+[ext_resource type="AudioStream" uid="uid://dqjvlq87ccvhs" path="res://ZVUCI/Adventures-in-Suburbia.mp3" id="23_g2g44"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
+font = ExtResource("12_dgdwf")
+font_size = 35
+font_color = Color(0.4392157, 0.9372549, 0.9843137, 1)
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ag0hi"]
+font = ExtResource("12_dgdwf")
+font_size = 30
+font_color = Color(0.7787865, 0.87448245, 0.86159617, 1)
+outline_size = 16
+outline_color = Color(0, 0, 0, 1)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8twhp"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_ls1j4")
+}],
+"loop": 1,
+"name": &"da",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("11_dgdwf")
+}],
+"loop": 1,
+"name": &"ne",
+"speed": 5.0
+}]
 
 [node name="Mainmenu" type="Node3D" unique_id=626925753]
 
-[node name="GUI" type="Control" parent="." unique_id=1180189511 node_paths=PackedStringArray("mainPage", "optionsPage", "changeSkinPage", "startGamePage", "leaderboard")]
+[node name="GUI" type="Control" parent="." unique_id=1180189511 node_paths=PackedStringArray("mainPage", "optionsPage", "changeSkinPage", "startGamePage", "poluSprite", "maraSprite", "endSprite", "poluHighscore", "maraHighscore", "endHighscore")]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 40.0
@@ -18,7 +69,12 @@ mainPage = NodePath("MainPage")
 optionsPage = NodePath("Opsns")
 changeSkinPage = NodePath("cejndz skin")
 startGamePage = NodePath("startPage")
-leaderboard = NodePath("MainPage/Leaderboard")
+poluSprite = NodePath("startPage/AnimatedSprite2D")
+maraSprite = NodePath("startPage/AnimatedSprite2D3")
+endSprite = NodePath("startPage/AnimatedSprite2D2")
+poluHighscore = NodePath("startPage/Label")
+maraHighscore = NodePath("startPage/Label2")
+endHighscore = NodePath("startPage/Label3")
 
 [node name="MainPage" type="Control" parent="GUI" unique_id=685117981]
 anchors_preset = 0
@@ -27,132 +83,74 @@ offset_bottom = 40.0
 
 [node name="START" type="Button" parent="GUI/MainPage" unique_id=1306574782]
 layout_mode = 0
-offset_left = 720.0
-offset_top = 312.0
-offset_right = 1204.0
-offset_bottom = 457.0
-text = "start"
-expand_icon = true
-
-[node name="OPTS" type="Button" parent="GUI/MainPage" unique_id=503582793]
-layout_mode = 0
-offset_left = 720.0
-offset_top = 480.0
-offset_right = 1204.0
-offset_bottom = 625.0
-text = "opsns"
+offset_left = 936.0
+offset_top = 488.0
+offset_right = 1432.0
+offset_bottom = 648.0
+flat = true
 expand_icon = true
 
 [node name="SKIN" type="Button" parent="GUI/MainPage" unique_id=2081272660]
 layout_mode = 0
 offset_left = 128.0
-offset_top = 864.0
+offset_top = 832.0
 offset_right = 584.0
-offset_bottom = 984.0
-text = "promeni skin"
+offset_bottom = 1016.0
+flat = true
 expand_icon = true
 
 [node name="EXIT" type="Button" parent="GUI/MainPage" unique_id=908984062]
 layout_mode = 0
-offset_left = 720.0
-offset_top = 816.0
-offset_right = 1204.0
-offset_bottom = 961.0
-text = "exit"
+offset_left = 928.0
+offset_top = 672.0
+offset_right = 1448.0
+offset_bottom = 832.0
+flat = true
 expand_icon = true
 
-[node name="OPTS2" type="Button" parent="GUI/MainPage" unique_id=1524618661]
+[node name="PRIJAVA" type="Button" parent="GUI/MainPage" unique_id=1524618661]
 layout_mode = 0
-offset_left = 720.0
-offset_top = 648.0
-offset_right = 1204.0
-offset_bottom = 793.0
-text = "prijavi se na maraton, uzivo!"
+offset_left = 1080.0
+offset_top = 896.0
+offset_right = 1900.0
+offset_bottom = 977.0
+flat = true
 expand_icon = true
 
-[node name="Leaderboard" type="Control" parent="GUI/MainPage" unique_id=1205966388 node_paths=PackedStringArray("leaderboardText", "nextPageButton", "prevPageButton", "pageCounter")]
-anchors_preset = 0
-offset_left = 120.0
-offset_top = 8.0
-offset_right = 200.0
-offset_bottom = 48.0
-script = ExtResource("2_rv1bs")
-leaderboardText = NodePath("LEADERBORD")
-nextPageButton = NodePath("Button4")
-prevPageButton = NodePath("Button5")
-pageCounter = NodePath("PageCounter")
-
-[node name="Button4" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=1368837735]
+[node name="Label2" type="Label" parent="GUI/MainPage/PRIJAVA" unique_id=1128437709]
 layout_mode = 0
-offset_left = 1573.0
-offset_top = 842.0
-offset_right = 1638.0
-offset_bottom = 894.0
-text = ">"
+offset_left = 24.0
+offset_top = 16.0
+offset_right = 786.0
+offset_bottom = 68.0
+text = "PRIJAVI SE NA MARATON, UŽIVO!"
+label_settings = SubResource("LabelSettings_8twhp")
+horizontal_alignment = 2
 
-[node name="Button5" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=1740207035]
-layout_mode = 0
-offset_left = 1175.0
-offset_top = 844.0
-offset_right = 1240.0
-offset_bottom = 896.0
-text = "<"
+[node name="Skin" type="Sprite2D" parent="GUI/MainPage" unique_id=1873024154]
+position = Vector2(352, 920)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ebm2f")
 
-[node name="ColorRect" type="ColorRect" parent="GUI/MainPage/Leaderboard" unique_id=339917289]
-layout_mode = 0
-offset_left = 1161.0
-offset_top = 308.0
-offset_right = 1663.0
-offset_bottom = 908.0
-color = Color(0.7019608, 0.7019608, 0.7019608, 0.27058825)
+[node name="Izadji(1)" type="Sprite2D" parent="GUI/MainPage" unique_id=1021102107]
+position = Vector2(1176, 736)
+scale = Vector2(2, 2)
+texture = ExtResource("3_as2tk")
 
-[node name="Button" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=887135617]
-layout_mode = 0
-offset_left = 1162.0
-offset_top = 921.0
-offset_right = 1323.0
-offset_bottom = 989.0
-text = "polumaraton
-"
-script = ExtResource("3_tfeq1")
-filter = "polumaraton"
+[node name="Igraj" type="Sprite2D" parent="GUI/MainPage" unique_id=507442056]
+position = Vector2(1192, 560)
+scale = Vector2(2, 2)
+texture = ExtResource("4_gdgxt")
 
-[node name="Button2" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=1242436331]
+[node name="Label2" type="Label" parent="GUI/MainPage" unique_id=1335520982]
 layout_mode = 0
-offset_left = 1335.0
-offset_top = 921.0
-offset_right = 1496.0
-offset_bottom = 989.0
-text = "maraton"
-script = ExtResource("3_tfeq1")
-filter = "maraton"
-
-[node name="Button3" type="Button" parent="GUI/MainPage/Leaderboard" unique_id=1376624759]
-layout_mode = 0
-offset_left = 1507.0
-offset_top = 922.0
-offset_right = 1668.0
-offset_bottom = 990.0
-text = "endless
-"
-script = ExtResource("3_tfeq1")
-filter = "endless"
-
-[node name="LEADERBORD" type="RichTextLabel" parent="GUI/MainPage/Leaderboard" unique_id=619015384]
-layout_mode = 0
-offset_left = 1176.0
-offset_top = 321.0
-offset_right = 1639.0
-offset_bottom = 830.0
-text = "AFDSF"
-
-[node name="PageCounter" type="Label" parent="GUI/MainPage/Leaderboard" unique_id=1724214797]
-layout_mode = 0
-offset_left = 1391.0
-offset_top = 856.0
-offset_right = 1478.0
-offset_bottom = 895.0
-text = "3/10"
+offset_left = 664.0
+offset_top = 1000.0
+offset_right = 1898.0
+offset_bottom = 1052.0
+text = "NAPRAVIO TIM IGOROVI ADVOKATI ZA FONIS HZS 2026"
+label_settings = SubResource("LabelSettings_ag0hi")
+horizontal_alignment = 2
 
 [node name="Opsns" type="Control" parent="GUI" unique_id=324720611]
 visible = false
@@ -177,33 +175,124 @@ offset_bottom = 40.0
 
 [node name="SELECT" type="Button" parent="GUI/cejndz skin" unique_id=1347097664]
 layout_mode = 0
-offset_left = 896.0
-offset_top = 944.0
-offset_right = 1294.0
-offset_bottom = 1049.0
-text = "select
+offset_left = 1144.0
+offset_top = 851.0
+offset_right = 1712.0
+offset_bottom = 1003.0
+text = "
 "
+flat = true
 expand_icon = true
 
 [node name="Button" type="Button" parent="GUI/cejndz skin" unique_id=926934302]
 layout_mode = 0
-offset_left = 1008.0
-offset_top = 480.0
-offset_right = 1203.0
-offset_bottom = 636.0
-text = "MARATONAK"
+offset_left = 824.0
+offset_top = 304.0
+offset_right = 1080.0
+offset_bottom = 552.0
+flat = true
 script = ExtResource("2_vowho")
-skinPath = "res://Modeli/Skinovi/Maratonac1_BezAnimacija.glb"
+skinPath = "res://Modeli/Skinovi/MaratonacMain_Export.glb"
 
-[node name="Button2" type="Button" parent="GUI/cejndz skin" unique_id=287654705]
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button" unique_id=126727743]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("7_qnf1y")
+
+[node name="Yavrsi(1)" type="Sprite2D" parent="GUI/cejndz skin" unique_id=116144673]
+position = Vector2(1432, 923)
+scale = Vector2(2, 2)
+texture = ExtResource("6_as2tk")
+
+[node name="Button2" type="Button" parent="GUI/cejndz skin" unique_id=2095249685]
 layout_mode = 0
-offset_left = 1272.0
-offset_top = 472.0
-offset_right = 1467.0
-offset_bottom = 628.0
-text = "KLAUDIJ"
+offset_left = 1096.0
+offset_top = 304.0
+offset_right = 1352.0
+offset_bottom = 552.0
+flat = true
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/MaratonacMain_Female_Export.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button2" unique_id=1294443122]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("9_ova86")
+
+[node name="Button3" type="Button" parent="GUI/cejndz skin" unique_id=762190318]
+layout_mode = 0
+offset_left = 1368.0
+offset_top = 304.0
+offset_right = 1624.0
+offset_bottom = 560.0
+flat = true
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/StandLik_Skin_Export.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button3" unique_id=1387690180]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("10_ywoeu")
+
+[node name="Button4" type="Button" parent="GUI/cejndz skin" unique_id=818567503]
+layout_mode = 0
+offset_left = 1640.0
+offset_top = 304.0
+offset_right = 1896.0
+offset_bottom = 560.0
+flat = true
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/NPC_Male_7_Export.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button4" unique_id=1806151535]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("11_o2lxd")
+
+[node name="Button5" type="Button" parent="GUI/cejndz skin" unique_id=848481285]
+layout_mode = 0
+offset_left = 1096.0
+offset_top = 576.0
+offset_right = 1352.0
+offset_bottom = 824.0
+flat = true
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/Hamlet.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button5" unique_id=393143861]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("12_ycfrx")
+
+[node name="Button6" type="Button" parent="GUI/cejndz skin" unique_id=652025606]
+layout_mode = 0
+offset_left = 1368.0
+offset_top = 576.0
+offset_right = 1616.0
+offset_bottom = 832.0
+flat = true
 script = ExtResource("2_vowho")
 skinPath = "res://Modeli/Skinovi/Klaudije.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button6" unique_id=1272087528]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("13_ag0hi")
+
+[node name="Button7" type="Button" parent="GUI/cejndz skin" unique_id=1299836069]
+layout_mode = 0
+offset_left = 1640.0
+offset_top = 576.0
+offset_right = 1896.0
+offset_bottom = 832.0
+flat = true
+script = ExtResource("2_vowho")
+skinPath = "res://Modeli/Skinovi/MarbleMaratonac_Skin_Export.glb"
+
+[node name="Kreni" type="Sprite2D" parent="GUI/cejndz skin/Button7" unique_id=558950603]
+position = Vector2(128, 128)
+scale = Vector2(2, 2)
+texture = ExtResource("14_nxs3b")
 
 [node name="startPage" type="Control" parent="GUI" unique_id=1397935191]
 visible = false
@@ -213,58 +302,125 @@ offset_bottom = 40.0
 
 [node name="START" type="Button" parent="GUI/startPage" unique_id=1737065339]
 layout_mode = 0
-offset_left = 1336.0
-offset_top = 864.0
-offset_right = 1820.0
-offset_bottom = 1009.0
-text = "start"
+offset_left = 1312.0
+offset_top = 848.0
+offset_right = 1796.0
+offset_bottom = 993.0
+flat = true
 expand_icon = true
 
 [node name="SKIN" type="Button" parent="GUI/startPage" unique_id=2132855063]
 layout_mode = 0
 offset_left = 112.0
-offset_top = 856.0
+offset_top = 840.0
 offset_right = 596.0
 offset_bottom = 1001.0
-text = "promeni skin"
+flat = true
 expand_icon = true
 
 [node name="BACK" type="Button" parent="GUI/startPage" unique_id=525744207]
 layout_mode = 0
-offset_left = 784.0
-offset_top = 864.0
-offset_right = 1268.0
-offset_bottom = 1009.0
-text = "exit"
+offset_left = 792.0
+offset_top = 856.0
+offset_right = 1276.0
+offset_bottom = 1001.0
+flat = true
 expand_icon = true
 
 [node name="Polumaraton" type="Button" parent="GUI/startPage" unique_id=869096334]
 layout_mode = 0
-offset_left = 1312.0
-offset_top = 360.0
-offset_right = 1628.0
-offset_bottom = 505.0
-text = "Polumaraton
-"
+offset_left = 1048.0
+offset_top = 284.0
+offset_right = 1800.0
+offset_bottom = 412.0
+flat = true
 expand_icon = true
 
 [node name="Maraton" type="Button" parent="GUI/startPage" unique_id=671427017]
 layout_mode = 0
-offset_left = 1296.0
-offset_top = 520.0
-offset_right = 1636.0
-offset_bottom = 640.0
-text = "maraton"
+offset_left = 1168.0
+offset_top = 476.0
+offset_right = 1792.0
+offset_bottom = 588.0
+flat = true
 expand_icon = true
 
 [node name="Beskonacno" type="Button" parent="GUI/startPage" unique_id=192174029]
 layout_mode = 0
-offset_left = 1304.0
-offset_top = 656.0
-offset_right = 1632.0
-offset_bottom = 768.0
-text = "beskonacno"
+offset_left = 1096.0
+offset_top = 668.0
+offset_right = 1792.0
+offset_bottom = 772.0
+flat = true
 expand_icon = true
+
+[node name="Kreni" type="Sprite2D" parent="GUI/startPage" unique_id=459418451]
+position = Vector2(1568, 928)
+scale = Vector2(2, 2)
+texture = ExtResource("7_gdgxt")
+
+[node name="Skin" type="Sprite2D" parent="GUI/startPage" unique_id=613211105]
+position = Vector2(352, 920)
+scale = Vector2(2, 2)
+texture = ExtResource("2_ebm2f")
+
+[node name="Nazad" type="Sprite2D" parent="GUI/startPage" unique_id=102662246]
+position = Vector2(1048, 928)
+scale = Vector2(2, 2)
+texture = ExtResource("8_87pbh")
+
+[node name="Tezina" type="Sprite2D" parent="GUI/startPage" unique_id=725124639]
+position = Vector2(1328, 532)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("9_t2xnv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="GUI/startPage" unique_id=1109077611]
+position = Vector2(1688.0001, 340)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8twhp")
+animation = &"da"
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="GUI/startPage" unique_id=1594962318]
+position = Vector2(1688.0001, 524)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8twhp")
+animation = &"da"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="GUI/startPage" unique_id=1530464991]
+position = Vector2(1696, 724)
+scale = Vector2(1.5, 1.5)
+sprite_frames = SubResource("SpriteFrames_8twhp")
+animation = &"da"
+
+[node name="Label" type="Label" parent="GUI/startPage" unique_id=1059918659]
+layout_mode = 0
+offset_left = 1176.0
+offset_top = 392.0
+offset_right = 1597.0
+offset_bottom = 444.0
+text = "HIGHSCORE: 25:00"
+label_settings = SubResource("LabelSettings_8twhp")
+horizontal_alignment = 2
+
+[node name="Label2" type="Label" parent="GUI/startPage" unique_id=1297540083]
+layout_mode = 0
+offset_left = 1168.0
+offset_top = 584.0
+offset_right = 1589.0
+offset_bottom = 636.0
+text = "HIGHSCORE: 25:00"
+label_settings = SubResource("LabelSettings_8twhp")
+horizontal_alignment = 2
+
+[node name="Label3" type="Label" parent="GUI/startPage" unique_id=180160679]
+layout_mode = 0
+offset_left = 1176.0
+offset_top = 760.0
+offset_right = 1597.0
+offset_bottom = 812.0
+text = "HIGHSCORE: 25:00"
+label_settings = SubResource("LabelSettings_8twhp")
+horizontal_alignment = 2
 
 [node name="TextureRect" type="TextureRect" parent="GUI" unique_id=1433258203]
 layout_mode = 0
@@ -274,13 +430,24 @@ offset_right = 1549.0
 offset_bottom = 280.0
 texture = ExtResource("5_tafl8")
 
+[node name="ClickMenu" type="AudioStreamPlayer" parent="GUI" unique_id=506746575]
+stream = ExtResource("22_nxs3b")
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1465613824]
 
+[node name="Sprite3D" type="Sprite3D" parent="." unique_id=818797685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14199042, -6.7578125)
+texture = ExtResource("6_4aexr")
+
+[node name="AdventuresInSuburbia" type="AudioStreamPlayer" parent="." unique_id=1441089770]
+stream = ExtResource("23_g2g44")
+volume_db = -8.0
+autoplay = true
+
 [connection signal="pressed" from="GUI/MainPage/START" to="GUI" method="ChangeToStartGame"]
-[connection signal="pressed" from="GUI/MainPage/OPTS" to="GUI" method="ChangeToOptions"]
 [connection signal="pressed" from="GUI/MainPage/SKIN" to="GUI" method="ChangeToSkin"]
 [connection signal="pressed" from="GUI/MainPage/EXIT" to="GUI" method="ExitGame"]
-[connection signal="pressed" from="GUI/MainPage/OPTS2" to="GUI" method="MaratonSajt"]
+[connection signal="pressed" from="GUI/MainPage/PRIJAVA" to="GUI" method="MaratonSajt"]
 [connection signal="pressed" from="GUI/Opsns/BACK" to="GUI" method="ChangeToMain"]
 [connection signal="pressed" from="GUI/cejndz skin/SELECT" to="GUI" method="FinishChoosingSkin"]
 [connection signal="pressed" from="GUI/startPage/START" to="GUI" method="StartGame"]

@@ -1,0 +1,172 @@
+[gd_scene format=3 uid="uid://ckxmogrfmlud6"]
+
+[ext_resource type="Script" uid="uid://dey2mu75bkfjo" path="res://Skripte/InGame/EndCutscene.cs" id="1_2eykd"]
+[ext_resource type="FontFile" uid="uid://d2l54l5rfunwm" path="res://Teksture/GUI/BetterVCR 25.09.ttf" id="3_cek0l"]
+[ext_resource type="PackedScene" uid="uid://jm3ohtodbbhv" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Put.fbx" id="4_7g662"]
+[ext_resource type="PackedScene" uid="uid://bqnyk08dj58p4" path="res://Modeli/SegmentiMapeModeli/InflatableArch.fbx" id="4_m5xdx"]
+[ext_resource type="PackedScene" uid="uid://fg7wguqvne0v" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_Light1.fbx" id="5_00dtr"]
+[ext_resource type="PackedScene" uid="uid://bpxlc53tcl71o" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_4.fbx" id="5_p13we"]
+[ext_resource type="PackedScene" uid="uid://83hd2n5sm8n7" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_2.fbx" id="6_22q8k"]
+[ext_resource type="PackedScene" uid="uid://dyi6u7md0phx0" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_Light2.fbx" id="8_roj3q"]
+[ext_resource type="AudioStream" uid="uid://bsq45as84ydxh" path="res://ZVUCI/The-Winner.mp3" id="9_00dtr"]
+
+[sub_resource type="Animation" id="Animation_cek0l"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Button:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_m5xdx"]
+resource_name = "show"
+length = 5.0333333
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Control:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.7000332, 2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Control/Button:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 3.2333333),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7g662"]
+_data = {
+&"RESET": SubResource("Animation_cek0l"),
+&"show": SubResource("Animation_m5xdx")
+}
+
+[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
+font = ExtResource("3_cek0l")
+font_size = 70
+
+[sub_resource type="LabelSettings" id="LabelSettings_m5xdx"]
+font = ExtResource("3_cek0l")
+font_size = 124
+font_color = Color(0.56032234, 0.8553309, 0.43480322, 1)
+
+[node name="FinishAnim" type="Node3D" unique_id=1108946101]
+script = ExtResource("1_2eykd")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=248746458]
+transform = Transform3D(0.74314487, -0.20343783, 0.637455, 0, 0.95266145, 0.3040331, -0.6691307, -0.2259406, 0.7079655, 9.853043, 9.829754, 67.11017)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1720105117]
+libraries/ = SubResource("AnimationLibrary_7g662")
+autoplay = &"show"
+
+[node name="Control" type="Control" parent="." unique_id=1753914268]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Tvoje vreme" type="Label" parent="Control" unique_id=1022224049]
+layout_mode = 0
+offset_left = 528.0
+offset_top = 328.0
+offset_right = 1395.0
+offset_bottom = 480.0
+text = "TVOJE VREME"
+label_settings = SubResource("LabelSettings_8twhp")
+horizontal_alignment = 1
+
+[node name="TIME" type="Label" parent="Control" unique_id=726600034]
+layout_mode = 0
+offset_left = 424.0
+offset_top = 400.0
+offset_right = 1504.0
+offset_bottom = 664.0
+text = "00:25"
+label_settings = SubResource("LabelSettings_m5xdx")
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="Control" unique_id=679868257]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 616.0
+offset_right = 1312.0
+offset_bottom = 760.0
+text = "BACK"
+
+[node name="bullshitmap" type="Node3D" parent="." unique_id=912904638]
+
+[node name="InflatableArch" parent="bullshitmap" unique_id=1881091045 instance=ExtResource("4_m5xdx")]
+transform = Transform3D(2.5, 0, 0, 0, 2.5, 0, 0, 0, 2.5, 0, 0, 53.593296)
+
+[node name="Centar_Put" parent="bullshitmap" unique_id=558350750 instance=ExtResource("4_7g662")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 100)
+
+[node name="Centar_Segment_Light1" parent="bullshitmap/Centar_Put" unique_id=228061411 instance=ExtResource("5_00dtr")]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 0, -150)
+
+[node name="Centar_Segment_Light1" parent="bullshitmap/Centar_Put/Centar_Segment_Light1" unique_id=1997036938 instance=ExtResource("5_00dtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+
+[node name="Centar_Segment_Light2" parent="bullshitmap/Centar_Put/Centar_Segment_Light1" unique_id=1304254394 instance=ExtResource("5_00dtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.378794e-08, 0, -150.15771)
+
+[node name="Centar_Segment_Light1" parent="bullshitmap/Centar_Put/Centar_Segment_Light1/Centar_Segment_Light2" unique_id=344448845 instance=ExtResource("5_00dtr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+
+[node name="Centar_Put" parent="bullshitmap/Centar_Put" unique_id=1814950148 instance=ExtResource("4_7g662")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="Centar_Put" parent="bullshitmap/Centar_Put/Centar_Put" unique_id=1504811614 instance=ExtResource("4_7g662")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="Centar_Put" parent="bullshitmap/Centar_Put/Centar_Put/Centar_Put" unique_id=1256381577 instance=ExtResource("4_7g662")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="Centar_Put" parent="bullshitmap/Centar_Put/Centar_Put/Centar_Put/Centar_Put" unique_id=333108122 instance=ExtResource("4_7g662")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="Centar_Segment_4" parent="bullshitmap" unique_id=1193359434 instance=ExtResource("5_p13we")]
+
+[node name="Centar_Segment_2" parent="bullshitmap" unique_id=1657687167 instance=ExtResource("6_22q8k")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 50)
+
+[node name="Centar_Segment_Light2" parent="bullshitmap/Centar_Segment_2" unique_id=1234811203 instance=ExtResource("8_roj3q")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -50)
+
+[node name="TheWinner" type="AudioStreamPlayer" parent="." unique_id=2127803109]
+stream = ExtResource("9_00dtr")
+volume_db = -4.0
+autoplay = true
+
+[connection signal="pressed" from="Control/Button" to="." method="ZAVRSI"]

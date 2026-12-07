@@ -10,6 +10,7 @@ public partial class PowerupDraft : Control
     public List<PowerupBase> NewPowerUps { get; private set; } = new();
     public DraftButton[] draftButtons = new DraftButton[3];
     [Export] public TextureRect[] draftBackgroundTextures = new TextureRect[3];
+    [Export] public Control hidethis;
 
     private Random r = new Random();
 
@@ -46,7 +47,7 @@ public partial class PowerupDraft : Control
 
     public void ShowDraft()
 	{
-
+        (FindChild("AudioStreamPlayer") as AudioStreamPlayer).Play();
         var playerPowerups = new List<PowerupBase>(Player.instance.PowerUps);
         playerPowerups.RemoveAll(item => item != null && item.maxLevel == item.currentLevel);
 
@@ -56,6 +57,7 @@ public partial class PowerupDraft : Control
         }
         Show();
         GetTree().Paused = true;
+        hidethis.Hide();
 
         int j = 0; //broj powerupova rn
         for (int i = 0; i < 3; i++)
@@ -101,6 +103,7 @@ public partial class PowerupDraft : Control
     public void PickDraft(PowerupBase power, bool owned)
     {
         GetTree().Paused = false;
+        hidethis.Show();
         if (owned)
         {
             Player.instance.PowerUps.Find(p => p != null && p.GetType() == power.GetType()).currentLevel++;

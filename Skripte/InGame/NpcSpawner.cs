@@ -1,5 +1,6 @@
 using Godot;
 using System;
+using System.Linq;
 using System.Runtime.InteropServices.JavaScript;
 
 public partial class NpcSpawner : Node
@@ -11,6 +12,9 @@ public partial class NpcSpawner : Node
 	private Timer respawnTimer;
 
 	private const int widthOfLane = 7;
+
+	[Export] public PackedScene[] npcSkins;
+
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -36,6 +40,7 @@ public partial class NpcSpawner : Node
 					break;
 			}
             AddChild(npc);
+            (npc as Npc).SetupSkinmodel(npcSkins[r.Next(npcSkins.Count())]);
         }
     }
 
@@ -66,6 +71,7 @@ public partial class NpcSpawner : Node
         AddChild(npc);
         (npc as Npc).widthOfLane = widthOfLane;
         (npc as Npc).IzracunajTargetOwnSpeed();
+		(npc as Npc).SetupSkinmodel(npcSkins[r.Next(npcSkins.Count())]);
     }
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.

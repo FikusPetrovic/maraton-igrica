@@ -5,7 +5,7 @@
 
 [resource]
 script = ExtResource("1_nssir")
-DisplayName = "Bandaze"
+DisplayName = "Štitnik"
 Description = "Sudari sa drugim trkačima su manje opasni."
 Icon = ExtResource("1_d66ns")
 maxLevel = 3
