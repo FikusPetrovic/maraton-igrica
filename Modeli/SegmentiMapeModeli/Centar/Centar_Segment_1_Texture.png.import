@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://dcetseagwe62f"
 path.s3tc="res://.godot/imported/Centar_Segment_1_Texture.png-c874d15bbd8882e4693cf5b3ff22fcb2.s3tc.ctex"
+path.etc2="res://.godot/imported/Centar_Segment_1_Texture.png-c874d15bbd8882e4693cf5b3ff22fcb2.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_1_Texture.png"
-dest_files=["res://.godot/imported/Centar_Segment_1_Texture.png-c874d15bbd8882e4693cf5b3ff22fcb2.s3tc.ctex"]
+dest_files=["res://.godot/imported/Centar_Segment_1_Texture.png-c874d15bbd8882e4693cf5b3ff22fcb2.s3tc.ctex", "res://.godot/imported/Centar_Segment_1_Texture.png-c874d15bbd8882e4693cf5b3ff22fcb2.etc2.ctex"]
 
 [params]
 

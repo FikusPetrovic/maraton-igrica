@@ -4,15 +4,16 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d21v7o1y2ewyg"
 path.s3tc="res://.godot/imported/KlupaTexture.png-fad4622660cdfd95dc5d336b2713076b.s3tc.ctex"
+path.etc2="res://.godot/imported/KlupaTexture.png-fad4622660cdfd95dc5d336b2713076b.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 
 [deps]
 
 source_file="res://Modeli/SegmentiMapeModeli/nbg/KlupaTexture.png"
-dest_files=["res://.godot/imported/KlupaTexture.png-fad4622660cdfd95dc5d336b2713076b.s3tc.ctex"]
+dest_files=["res://.godot/imported/KlupaTexture.png-fad4622660cdfd95dc5d336b2713076b.s3tc.ctex", "res://.godot/imported/KlupaTexture.png-fad4622660cdfd95dc5d336b2713076b.etc2.ctex"]
 
 [params]
 

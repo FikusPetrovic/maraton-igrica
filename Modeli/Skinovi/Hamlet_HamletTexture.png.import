@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://cbxwd15md8n23"
 path.s3tc="res://.godot/imported/Hamlet_HamletTexture.png-694a5e3b82adaa93278194732525ee7e.s3tc.ctex"
+path.etc2="res://.godot/imported/Hamlet_HamletTexture.png-694a5e3b82adaa93278194732525ee7e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Modeli/Skinovi/Hamlet_HamletTexture.png"
-dest_files=["res://.godot/imported/Hamlet_HamletTexture.png-694a5e3b82adaa93278194732525ee7e.s3tc.ctex"]
+dest_files=["res://.godot/imported/Hamlet_HamletTexture.png-694a5e3b82adaa93278194732525ee7e.s3tc.ctex", "res://.godot/imported/Hamlet_HamletTexture.png-694a5e3b82adaa93278194732525ee7e.etc2.ctex"]
 
 [params]
 

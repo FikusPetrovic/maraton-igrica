@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://d17cv5uvvn0ey"
 path.s3tc="res://.godot/imported/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png-ef4204c638e8012346715fc31b05669e.s3tc.ctex"
+path.etc2="res://.godot/imported/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png-ef4204c638e8012346715fc31b05669e.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Modeli/Skinovi/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png"
-dest_files=["res://.godot/imported/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png-ef4204c638e8012346715fc31b05669e.s3tc.ctex"]
+dest_files=["res://.godot/imported/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png-ef4204c638e8012346715fc31b05669e.s3tc.ctex", "res://.godot/imported/MaratonacMain_Female_Export_MaratonacMain_Female_Texture.png-ef4204c638e8012346715fc31b05669e.etc2.ctex"]
 
 [params]
 

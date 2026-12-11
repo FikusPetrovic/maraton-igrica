@@ -4,8 +4,9 @@ importer="texture"
 type="CompressedTexture2D"
 uid="uid://biochm6gbp7k6"
 path.s3tc="res://.godot/imported/NPC_Male_4_Export_NPC_Male_4_Texture.png-8a03bfeff3456c29c419b360a0242f9a.s3tc.ctex"
+path.etc2="res://.godot/imported/NPC_Male_4_Export_NPC_Male_4_Texture.png-8a03bfeff3456c29c419b360a0242f9a.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc"],
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -15,7 +16,7 @@ generator_parameters={
 [deps]
 
 source_file="res://Modeli/Skinovi/NPC_Male_4_Export_NPC_Male_4_Texture.png"
-dest_files=["res://.godot/imported/NPC_Male_4_Export_NPC_Male_4_Texture.png-8a03bfeff3456c29c419b360a0242f9a.s3tc.ctex"]
+dest_files=["res://.godot/imported/NPC_Male_4_Export_NPC_Male_4_Texture.png-8a03bfeff3456c29c419b360a0242f9a.s3tc.ctex", "res://.godot/imported/NPC_Male_4_Export_NPC_Male_4_Texture.png-8a03bfeff3456c29c419b360a0242f9a.etc2.ctex"]
 
 [params]
 
