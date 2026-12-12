@@ -11,6 +11,7 @@
 [ext_resource type="AudioStream" uid="uid://c1k4gcy0etb31" path="res://ZVUCI/korak4.wav" id="9_4ao7i"]
 [ext_resource type="AudioStream" uid="uid://dttfvg2e36uy3" path="res://ZVUCI/korak5.wav" id="10_1sypm"]
 [ext_resource type="AudioStream" uid="uid://bcw8v66v4xje5" path="res://ZVUCI/whoosh.wav" id="11_c31lq"]
+[ext_resource type="AudioStream" uid="uid://r46sxycbecon" path="res://ZVUCI/stitnik.mp3" id="12_f1n87"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_hymrb"]
 radius = 0.3
@@ -19,7 +20,8 @@ radius = 0.3
 radius = 0.3881836
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_kelma"]
-radius = 0.85595703
+height = 1.8735352
+radius = 0.99316406
 
 [node name="Player" type="CharacterBody3D" unique_id=1441725868 node_paths=PackedStringArray("koraci")]
 collision_mask = 2
@@ -45,11 +47,14 @@ monitoring = false
 monitorable = false
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NPCProximityDetector" unique_id=1249706519]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0888257, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0888257, 0.06323242, 0)
 shape = SubResource("CylinderShape3D_kelma")
 
 [node name="InvincibilityTimer" type="Timer" parent="." unique_id=1362237113]
 wait_time = 1.5
+one_shot = true
+
+[node name="BandazerTimer" type="Timer" parent="." unique_id=1896100534]
 one_shot = true
 
 [node name="PistaljkaTimer" type="Timer" parent="." unique_id=1409521987]
@@ -88,3 +93,7 @@ stream = ExtResource("10_1sypm")
 
 [node name="Adrenalin" type="AudioStreamPlayer" parent="." unique_id=480475944]
 stream = ExtResource("11_c31lq")
+volume_db = 10.0
+
+[node name="Stitnik" type="AudioStreamPlayer" parent="." unique_id=907676900]
+stream = ExtResource("12_f1n87")

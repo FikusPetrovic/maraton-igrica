@@ -11,6 +11,7 @@ public partial class Autoload : Node //singleton
     public int highscorefull = 0;
     public int highscoreendl = 0;
 
+
     private const string SavePath = "user://save.cfg";
 
     public enum RunLength

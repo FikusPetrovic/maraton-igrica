@@ -15,7 +15,9 @@ public partial class Player : CharacterBody3D
 	private Label DistanceLabel;
 	public int kmTraveled;
     private Label KmSplashtext;
+    private Label stopwatchText;
     public static Player instance;
+    [Export] private ColorRect pauseMenu;
     private Random rANDOMNESS = new Random();
 
     //private AnimationTree animTree;
@@ -27,6 +29,8 @@ public partial class Player : CharacterBody3D
     private Area3D NPCProximityDetector;
     private Timer InvincibilityTimer;
     private Timer PistaljkaTimer;
+    private Timer BandazerTimer;
+    [Export] private TextureProgressBar distProgressTex;
     private bool invincible;
     private int endlessLivesLeft = 5;
 
@@ -49,6 +53,7 @@ public partial class Player : CharacterBody3D
 
     public double timeToKorak = 1;
 
+    private bool canPause = true;
 
     public List<PowerupBase> PowerUps = new List<PowerupBase>();
     [Export] public AudioStreamPlayer[] koraci;
@@ -59,11 +64,11 @@ public partial class Player : CharacterBody3D
 	[Signal] public delegate void StopNPCSEventHandler(bool stop); //observer opet
 
 
-    [Export] private TextureRect[] powerupIcons = new TextureRect[3];
-    [Export] private Label[] powerupLevels = new Label[3];
+    [Export] private PowerupIcon[] powerupIcons = new PowerupIcon[3];
     [Export] private TextureRect[] endlessHearts = new TextureRect[5];
     [Export] private bool DEBUG = false;
 
+    public bool justPaused = false;
 
     private void SetupSkinmodel()
     {
@@ -90,10 +95,14 @@ public partial class Player : CharacterBody3D
         instance = this;
         DistanceLabel = GetParent().FindChild("DebugLabel") as Label;
         cam = GetParent().FindChild("Camera3D") as Camera3D;
-        KmSplashtext = GetParent().FindChild("KmSplashtext") as Label; 
+        KmSplashtext = GetParent().FindChild("KmSplashtext") as Label;
+        stopwatchText = GetParent().FindChild("StopwatchText") as Label;
         InvincibilityTimer = FindChild("InvincibilityTimer") as Timer;
-        PistaljkaTimer = FindChild("PistaljkaTimer") as Timer;
         InvincibilityTimer.Timeout += UnInvincible;
+        PistaljkaTimer = FindChild("PistaljkaTimer") as Timer;
+        PistaljkaTimer.Timeout += PistaljkaSpriteShow;
+        BandazerTimer = FindChild("BandazerTimer") as Timer;
+        BandazerTimer.Timeout += BandazerSpriteShow;
         NPCCollisionDetector = FindChild("NPCCollisionDetector") as Area3D;
         NPCProximityDetector = FindChild("NPCProximityDetector") as Area3D;
         NPCCollisionDetector.BodyEntered += CrashIntoNPC;
@@ -108,11 +117,20 @@ public partial class Player : CharacterBody3D
 
         if (Autoload.Instance.runLength != Autoload.RunLength.Endless)
             (endlessHearts[0].GetParent() as Control).Hide();
+
+
+        if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton)
+            distProgressTex.MaxValue = 21;
+        else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton)
+            distProgressTex.MaxValue = 42;
+        else if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+            distProgressTex.Hide();
     }
 
 
     public override void _Process(double delta)
     {
+        justPaused = false;
         if (Input.IsActionJustPressed("Pistaljka"))
         {
             Pistaljka();
@@ -121,41 +139,41 @@ public partial class Player : CharacterBody3D
         { 
             Jump();
         }
-        if (Input.IsActionJustPressed("ui_cancel"))
-            GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
+        if (Input.IsActionJustPressed("ui_cancel") && !GetTree().Paused)
+            Pause();
     }
 
     public override void _PhysicsProcess(double delta)
-	{
-		if (baseGlobalSpeed < targetGlobalSpeed)
-		{
+    {
+        if (baseGlobalSpeed < targetGlobalSpeed)
+        {
             baseGlobalSpeed = Math.Clamp(baseGlobalSpeed + (float)delta * acceleration * (skokSpeed / 4 + 1), 0, targetGlobalSpeed);
             EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
         }
-		else if (unlimitedTargetSpeed)
-		{
-            baseGlobalSpeed += (float)delta * acceleration / 10f * (skokSpeed/10+1);
+        else if (unlimitedTargetSpeed)
+        {
+            baseGlobalSpeed += (float)delta * acceleration / 10f * (skokSpeed / 10 + 1);
             EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
         }
 
-		//if (Input.IsActionPressed("ui_select"))
-		//	GetTree().ReloadCurrentScene(); ////////////RESET MAPE KAD KLIKNES SPACE, DEBUG
+        //if (Input.IsActionPressed("ui_select"))
+        //	GetTree().ReloadCurrentScene(); ////////////RESET MAPE KAD KLIKNES SPACE, DEBUG
 
 
-		Vector3 velocity = Velocity;
+        Vector3 velocity = Velocity;
 
-		Vector2 inputDir = Input.GetVector("ui_down", "ui_up", "ui_left", "ui_right");
-		Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
-		if (direction != Vector3.Zero)
-		{
-			velocity.X = direction.X * cForwardSpeed;
-			velocity.Z = direction.Z * cStrafeSpeed;
-		}
-		else
-		{
-			velocity.X = Mathf.MoveToward(Velocity.X, 0, cForwardSpeed);
-			velocity.Z = Mathf.MoveToward(Velocity.Z, 0, cStrafeSpeed);
-		}
+        Vector2 inputDir = Input.GetVector("ui_down", "ui_up", "ui_left", "ui_right");
+        Vector3 direction = (Transform.Basis * new Vector3(inputDir.X, 0, inputDir.Y)).Normalized();
+        if (direction != Vector3.Zero)
+        {
+            velocity.X = direction.X * cForwardSpeed;
+            velocity.Z = direction.Z * cStrafeSpeed;
+        }
+        else
+        {
+            velocity.X = Mathf.MoveToward(Velocity.X, 0, cForwardSpeed);
+            velocity.Z = Mathf.MoveToward(Velocity.Z, 0, cStrafeSpeed);
+        }
 
 
 
@@ -177,14 +195,18 @@ public partial class Player : CharacterBody3D
         {
             skokSpeed = 0;
             animPlayer.Play("Skoka_End");
+            globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
             EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
         }
 
         globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
+
         Velocity = velocity;
 
         timeSinceCrash += delta;
         elapsedRunTime += delta;
+        stopwatchText.Text = (Math.Floor(elapsedRunTime / 60)).ToString()
+                + ":" + (Math.Floor(elapsedRunTime) % 60 < 10 ? "0" : "") + (Math.Floor(elapsedRunTime) % 60).ToString(); ;
 
         MoveAndSlide();
 
@@ -221,6 +243,7 @@ public partial class Player : CharacterBody3D
 
         if (DistanceTraveled >= 1000)
 			PredjiKilometar();
+        distProgressTex.Value = kmTraveled + DistanceTraveled / 1000;
 
     }
 
@@ -228,35 +251,55 @@ public partial class Player : CharacterBody3D
     {
         if (!invincible && globalSpeed > runGranica)
         {
-            (FindChild("Sudar") as AudioStreamPlayer).Play();
+            animPlayer.Play("Collision"); 
             timeSinceCrash = 0;
-            animPlayer.Play("Collision");
-            baseGlobalSpeed = Math.Max(0, speedUponCrash);
-            if (skokSpeed != 0)
+            if (PowerUps.OfType<Bandazer>().Any() && BandazerTimer.TimeLeft == 0)
             {
-                skokLeft = 0;
-                skokSpeed = 0;
-                if (PowerUps.OfType<Bandazer>().Any())
-                    baseGlobalSpeed = Bandazer.speedUponCrashBoost[PowerUps.OfType<Bandazer>().First().currentLevel - 1] / 2;
+                (FindChild("Stitnik") as AudioStreamPlayer).Play();
+                var b = PowerUps.OfType<Bandazer>().FirstOrDefault();
+                baseGlobalSpeed *= Bandazer.speedUponCrashMultiplier[b.currentLevel-1];
+                b.guiIcon.Modulate = Colors.DimGray;
+                if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+                    BandazerTimer.Start(Bandazer.cooldown[b.currentLevel-1]*2);
                 else
-                    baseGlobalSpeed = 0;
+                    BandazerTimer.Start(Bandazer.cooldown[b.currentLevel-1]);
             }
+            else
+            {
+                (FindChild("Sudar") as AudioStreamPlayer).Play();
+                baseGlobalSpeed = Math.Max(0, speedUponCrash);
+                additionalSpeedFromAdrenaline = 0;
+
+                if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
+                {
+                    endlessLivesLeft--;
+                    endlessHearts[endlessLivesLeft].Hide();
+                    if (endlessLivesLeft == 0)
+                    {
+                        FinishRun();
+                    }
+                }
+                if (skokSpeed != 0)
+                {
+                    skokLeft = 0;
+                    skokSpeed = 0;
+                    baseGlobalSpeed = 0;
+                }
+            }
+            EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
             (other as Npc).CrashIntoPlayer();
             InvincibilityTimer.Start();
             invincible = true;
-            additionalSpeedFromAdrenaline = 0;
 
-            if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
-            {
-                endlessLivesLeft--;
-                endlessHearts[endlessLivesLeft].Hide();
-                if (endlessLivesLeft == 0)
-                {
-                    FinishRun();
-                }
-            }
         }
     }
+
+
+    private void UnInvincible()
+    {
+        invincible = false;
+    }
+
 
     private void AnimChange(StringName animThatFinished)
     {
@@ -272,18 +315,16 @@ public partial class Player : CharacterBody3D
         }
     }
 
-    private void UnInvincible()
-    {
-        invincible = false;
-    }
 
     public void PredjiKilometar()
     {
         DistanceTraveled -= 1000;
 
+        kmTraveled++;
 
         if (Autoload.Instance.runLength == Autoload.RunLength.Polumaraton)
         {
+
             switch (kmTraveled)
 			{
 				case 7:
@@ -301,6 +342,7 @@ public partial class Player : CharacterBody3D
         }
         else if (Autoload.Instance.runLength == Autoload.RunLength.Maraton)
         {
+
             switch (kmTraveled)
             {
                 case 14:
@@ -324,7 +366,6 @@ public partial class Player : CharacterBody3D
 
 
 
-        kmTraveled++;
 
         if (kmTraveled % 3 == 0)
             PowerupDraft.instance.ShowDraft();
@@ -364,7 +405,7 @@ public partial class Player : CharacterBody3D
         }
         if (PowerUps.OfType<Bandazer>().Any())
         {
-            speedUponCrash = baseSpeedUponCrash + Bandazer.speedUponCrashBoost[PowerUps.OfType<Bandazer>().First().currentLevel - 1];
+            
         }
 
 
@@ -373,14 +414,29 @@ public partial class Player : CharacterBody3D
             if (i >= PowerUps.Count)
             {
                 powerupIcons[i].Hide();
-                powerupLevels[i].Hide();
             }
             else
             {
-                powerupIcons[i].Show();
-                powerupLevels[i].Show();
-                powerupIcons[i].Texture = PowerUps[i].Icon;
-                powerupLevels[i].Text = PowerUps[i].currentLevel.ToString();
+                if (!powerupIcons[i].Visible)
+                {
+                    powerupIcons[i].Show();
+                    powerupIcons[i].Texture = PowerUps[i].Icon;
+                    var paren = powerupIcons[i].GetParent() as Control;
+                    if (i>0)
+                        paren.Position = new Vector2(paren.Position.X - 64, 928);
+                    if (PowerUps[i].GetType() == typeof(Pistaljka))
+                    {
+                        powerupIcons[i].progressTimer = PistaljkaTimer;
+                        (PowerUps[i] as Pistaljka).guiIcon = powerupIcons[i];
+                    }
+                    if (PowerUps[i].GetType() == typeof(Bandazer))
+                    {
+                        powerupIcons[i].progressTimer = BandazerTimer;
+                        (PowerUps[i] as Bandazer).guiIcon = powerupIcons[i];
+                    }
+                }
+                powerupIcons[i].SetLevelText(PowerUps[i].currentLevel);
+
             }
         }
 
@@ -388,7 +444,7 @@ public partial class Player : CharacterBody3D
 
 	public void Jump()
 	{
-        if (PowerUps.OfType<Skok>().Any() && skokLeft == 0 && globalSpeed > runGranica)
+        if (PowerUps.OfType<Skok>().Any() && skokLeft == 0 && globalSpeed > runGranica*0.75f)
         {
             skokLeft = 1f;
             skokSpeed = PowerUps.OfType<Skok>().FirstOrDefault().GetAdequateBoost();
@@ -401,13 +457,25 @@ public partial class Player : CharacterBody3D
 	{
         if (PowerUps.OfType<Pistaljka>().Any() && PistaljkaTimer.TimeLeft == 0)
         {
-            PistaljkaTimer.Start();
+            var p = PowerUps.OfType<Pistaljka>().FirstOrDefault();
+            PistaljkaTimer.Start(p.GetAdequateCooldown());
             (FindChild("Pistaljka") as AudioStreamPlayer).Play();
-            NpcSpawner.Instance.Pistaljka(PowerUps.OfType<Pistaljka>().FirstOrDefault().currentLevel);
+            NpcSpawner.Instance.Pistaljka(p.currentLevel);
+            p.guiIcon.Modulate = Colors.DimGray;
+            
         }
 	}
 
-	public void OnLeaveProximity(Node3D other) //adrenialine
+    private void PistaljkaSpriteShow()
+    {
+        PowerUps.OfType<Pistaljka>().FirstOrDefault().guiIcon.Modulate = Colors.White;
+    }
+    private void BandazerSpriteShow()
+    {
+        PowerUps.OfType<Bandazer>().FirstOrDefault().guiIcon.Modulate = Colors.White;
+    }
+
+    public void OnLeaveProximity(Node3D other) //adrenialine
     {
         if (other.GetType() == typeof(Npc) && baseGlobalSpeed > runGranica) 
         {
@@ -456,4 +524,22 @@ public partial class Player : CharacterBody3D
 
         // --OVDE SUBMITUJ RUN NA DATABASE-- //
     }*/
+
+
+    public void Pause()
+    {
+        if (justPaused)
+            return;
+
+        GetTree().Paused = !GetTree().Paused;
+        pauseMenu.Visible = !pauseMenu.Visible;
+        justPaused = true;
+    }
+
+    private void ExitToMenu()
+    {
+        GetTree().Paused = false;
+        GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
+    }
+
 }

@@ -21,11 +21,42 @@ public partial class MainMenuGUI : Control
     [Export] public Label endHighscore;
 
     private bool onMainScreenB4SkinSelect = true;
+    public bool canRotateSkin = false;
 
     private void PlayClick()
     {
         (FindChild("ClickMenu") as AudioStreamPlayer).Play();
     }
+
+    public void doRotate()
+    {
+        canRotateSkin = true;
+    }
+    public void dontRotate()
+    {
+        canRotateSkin = false;
+    }
+
+    public float Sensitivity = -0.01f;
+
+    private bool _isDragging;
+    private float _yaw;
+
+
+    public override void _UnhandledInput(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton mouseButton && mouseButton.ButtonIndex == MouseButton.Left)
+        {
+            if (!mouseButton.Pressed || canRotateSkin)
+                _isDragging = mouseButton.Pressed;
+        }
+        else if (@event is InputEventMouseMotion mouseMotion && _isDragging)
+        {
+            _yaw -= mouseMotion.Relative.X * Sensitivity;
+            model.Rotation = new Vector3(model.Rotation.X, _yaw, model.Rotation.Z);
+        }
+    }
+
 
     public override void _Ready()
 	{
@@ -37,6 +68,7 @@ public partial class MainMenuGUI : Control
             SelectSkin("res://Modeli/Skinovi/MaratonacMain_Export.glb");
         else
             SelectSkin(Autoload.Instance.SkinPath);
+        _yaw = model.Rotation.Y;
 
         poluHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorepolu / 60).ToString()
             + ":" + (Autoload.Instance.highscorepolu % 60).ToString();
@@ -49,11 +81,11 @@ public partial class MainMenuGUI : Control
     public void SelectSkin(string path)
     {
         PlayClick();
-        if (model != null)
+        if (GodotObject.IsInstanceValid(model))
         {
             model.QueueFree();
-            model = null;
         }
+        model = null;
 
         Autoload.Instance.SkinPath = path;
 
@@ -68,13 +100,19 @@ public partial class MainMenuGUI : Control
         inst.Position = new Vector3(-1.7f, -0.8f, -2);
         inst.RotationDegrees = new Vector3(0, 40, 0);
         inst.Scale = new Vector3(0.1f, 0.1f, 0.1f);
-        model = inst;
 
         var ap = ResourceLoader.Load<PackedScene>("res://Modeli/Skinovi/AnimationPlayerForPlayer.tscn");
         var apinst = ap.Instantiate<AnimationPlayer>();
         inst.AddChild(apinst);
         apinst.Play("Idle");
         UnshadeModels.SetUnshaded(inst);
+
+        var script = GD.Load<CSharpScript>("res://Skripte/GUI/WaitImRotated.cs");
+        model = inst;
+        //model = GodotObject.InstanceFromId(inst.GetInstanceId()) as WaitImRotated;
+        //GD.Print(model == null);
+        //inst.SetScript(script); GD.Print(model == null);
+
         Autoload.Instance.SaveProgress();
     }
 

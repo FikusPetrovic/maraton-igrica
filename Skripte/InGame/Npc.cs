@@ -25,11 +25,11 @@ public partial class Npc : CharacterBody3D
         ChangeDirectionTimer = FindChild("Timer") as Timer;
         player = GetParent().GetParent().FindChild("Player") as Player;
 
-        player.GlobalSpeedChanged += GlobalSpeedChange;
 		ChangeDirectionTimer.WaitTime = r.NextDouble() / 2 + 0.25;
         ChangeDirectionTimer.Timeout += ChangeDir;
 
 		IzracunajTargetOwnSpeed();
+        player.GlobalSpeedChanged += GlobalSpeedChange;
 		GlobalSpeedChange(player.globalSpeed);
 		ChangeDir();
     }
@@ -52,6 +52,7 @@ public partial class Npc : CharacterBody3D
         inst.AddChild(apinst);
         animPlayer = apinst;
         apinst.Play("Run");
+        animPlayer.AnimationFinished += AnimChange;
     }
 
     public void IzracunajTargetOwnSpeed()
@@ -101,7 +102,8 @@ public partial class Npc : CharacterBody3D
 	public void CrashIntoPlayer()
 	{
 		ownSpeed = 0;
-	}
+        animPlayer.Play("Collision");
+    }
 
     public override void _PhysicsProcess(double delta)
 	{
@@ -123,6 +125,22 @@ public partial class Npc : CharacterBody3D
 		Position = new Vector3(Position.X, Position.Y, Math.Clamp(Position.Z, -widthOfLane, widthOfLane));
 
 
-            //animPlayer.SpeedScale = localSpeed / 6f;
+        if (animPlayer.CurrentAnimation == "Run")
+            animPlayer.SpeedScale = ownSpeed / 6f;
+        else
+            animPlayer.SpeedScale = 1;
+    }
+    private void AnimChange(StringName animThatFinished)
+    {
+        switch (animThatFinished)
+        {
+            case "Skoka_Start":
+                animPlayer.Play("Skoka_End");
+                (FindChild("SkokImpact") as AudioStreamPlayer).Play();
+                break;
+            default:
+                animPlayer.Play("Run");
+                break;
+        }
     }
 }

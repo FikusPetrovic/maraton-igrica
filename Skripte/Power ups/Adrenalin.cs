@@ -4,7 +4,7 @@ using System;
 [GlobalClass]
 public partial class Adrenalin : PowerupBase
 {
-    private float[] speedboost = [.7f, 1.1f, 1.5f];
+    private float[] speedboost = [.9f, 1.4f, 2f];
     
 
     public float GetAdequateBoost()

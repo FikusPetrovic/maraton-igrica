@@ -10,4 +10,5 @@ public partial class PowerupBase: Resource
 
     [Export] public int currentLevel = 0;
     [Export] public int maxLevel = 3;
+    public PowerupIcon guiIcon;
 }

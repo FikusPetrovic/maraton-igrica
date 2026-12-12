@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://bv2a0djqu8f6b"]
+
+[ext_resource type="Texture2D" uid="uid://dulehg25gvr2g" path="res://Teksture/Power Up Icons/adrenalin.png" id="1_ggrle"]
+[ext_resource type="Script" uid="uid://cx3kr8j042tkx" path="res://Skripte/GUI/PowerupIcon.cs" id="2_c7rgn"]
+[ext_resource type="Texture2D" uid="uid://bppc67mvx4xmm" path="res://Teksture/Power Up Icons/whitesirko.png" id="2_tidlm"]
+[ext_resource type="FontFile" uid="uid://d2l54l5rfunwm" path="res://Teksture/GUI/BetterVCR 25.09.ttf" id="3_c7rgn"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_8twhp"]
+font = ExtResource("3_c7rgn")
+font_size = 34
+outline_size = 20
+outline_color = Color(0, 0, 0, 1)
+
+[node name="PowerupIcon" type="TextureRect" unique_id=1553784542]
+texture_filter = 1
+anchors_preset = -1
+anchor_top = 0.2
+anchor_bottom = 0.2
+offset_top = -8.0
+offset_right = 64.0
+offset_bottom = 56.0
+scale = Vector2(2, 2)
+texture = ExtResource("1_ggrle")
+script = ExtResource("2_c7rgn")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="." unique_id=1137317080]
+layout_mode = 0
+offset_right = 152.0
+offset_bottom = 144.0
+scale = Vector2(0.5, 0.5)
+step = 0.0
+fill_mode = 5
+texture_progress = ExtResource("2_tidlm")
+tint_over = Color(0.5894774, 0.430198, 0.4846958, 1)
+tint_progress = Color(0.3620137, 0.6745127, 0.8140314, 1)
+
+[node name="Level" type="Label" parent="." unique_id=54617061]
+layout_mode = 0
+offset_left = 25.5
+offset_top = -4.0
+offset_right = 321.5
+offset_bottom = 276.0
+scale = Vector2(0.5, 0.5)
+text = "3"
+label_settings = SubResource("LabelSettings_8twhp")

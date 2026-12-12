@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dey2mu75bkfjo" path="res://Skripte/InGame/EndCutscene.cs" id="1_2eykd"]
 [ext_resource type="FontFile" uid="uid://d2l54l5rfunwm" path="res://Teksture/GUI/BetterVCR 25.09.ttf" id="3_cek0l"]
+[ext_resource type="Texture2D" uid="uid://ryxjgl4ilqno" path="res://Teksture/GUI/menus/yavrsi(1).png" id="3_roj3q"]
 [ext_resource type="PackedScene" uid="uid://jm3ohtodbbhv" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Put.fbx" id="4_7g662"]
 [ext_resource type="PackedScene" uid="uid://bqnyk08dj58p4" path="res://Modeli/SegmentiMapeModeli/InflatableArch.fbx" id="4_m5xdx"]
 [ext_resource type="PackedScene" uid="uid://fg7wguqvne0v" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_Light1.fbx" id="5_00dtr"]
@@ -78,7 +79,7 @@ font_size = 70
 [sub_resource type="LabelSettings" id="LabelSettings_m5xdx"]
 font = ExtResource("3_cek0l")
 font_size = 124
-font_color = Color(0.56032234, 0.8553309, 0.43480322, 1)
+font_color = Color(0.61645555, 0.9368223, 0.8906837, 1)
 
 [node name="FinishAnim" type="Node3D" unique_id=1108946101]
 script = ExtResource("1_2eykd")
@@ -118,11 +119,16 @@ horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="Control" unique_id=679868257]
 layout_mode = 0
-offset_left = 616.0
-offset_top = 616.0
-offset_right = 1312.0
-offset_bottom = 760.0
-text = "BACK"
+offset_left = 612.0
+offset_top = 667.0
+offset_right = 1308.0
+offset_bottom = 811.0
+flat = true
+
+[node name="Yavrsi(1)" type="Sprite2D" parent="Control" unique_id=1087473186]
+position = Vector2(969, 735)
+scale = Vector2(2, 2)
+texture = ExtResource("3_roj3q")
 
 [node name="bullshitmap" type="Node3D" parent="." unique_id=912904638]
 

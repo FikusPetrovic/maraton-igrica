@@ -5,6 +5,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
             item.QueueFree();
         }
         for (int i = 0; i <= brojSegmentaOdjednom; i++)         {             InstantiateNewSegment(-duzinaSegmenta * i);         }
+        moveFloorUp = !moveFloorUp;
     }      private void GlobalSpeedChange(float newSpeed)     {         foreach(EnvironmentSegment segment in GetChildren())         {             segment.localSpeed = newSpeed;         }     }      public void InstantiateNewSegment(float xOffset)     {         EnvironmentSegment wholeSeg = new EnvironmentSegment
         {
             Position = new Vector3(duzinaSegmenta * brojSegmentaOdjednom + xOffset, 0, 0),
@@ -13,10 +14,10 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
         };         wholeSeg.duzinaSegmenta = duzinaSegmenta;         AddChild(wholeSeg);         if (Autoload.Instance.runLength == Autoload.RunLength.Endless)
         {
             var p = allPuts[r.Next(allPuts.Count())].Instantiate() as Node3D;
-            p.Scale = new Vector3(1, 1, 1.001f);
+            p.Scale = new Vector3(1, 1, 1.1f);
             if (moveFloorUp)
             {
-                p.Position = new Vector3(p.Position.X, p.Position.Y, p.Position.Z);
+                p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
                 moveFloorUp = false;
             }
             else
@@ -31,15 +32,17 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
         {
             case Autoload.Area.Kalis:
                     {
-                        GD.Print(Autoload.Instance.currentArea);
                         var p = kalisPut.Instantiate() as Node3D;
-                        p.Scale = new Vector3(1, 1, 1.001f);
+                        p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
+                        else
+                            moveFloorUp = true;
                         var w = kalisWalls[r.Next(kalisWalls.Count())].Instantiate() as Node3D;
+                        w.Position = new Vector3(5, 0, 0);
                     var reka = kalisReka.Instantiate() as Node3D;
                     wholeSeg.AddChild(p);
                     wholeSeg.AddChild(w);
@@ -49,12 +52,14 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
             case Autoload.Area.NBG:
                 { 
                     var p = nbgPut.Instantiate() as Node3D;
-                        p.Scale = new Vector3(1, 1, 1.001f);
+                        p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
+                        else
+                            moveFloorUp = true;
                         var w = nbgWalls[r.Next(nbgWalls.Count())].Instantiate() as Node3D;
                     var w2 = nbgWalls[r.Next(nbgWalls.Count())].Instantiate() as Node3D;
                         w2.Scale = new Vector3(-1, 1, 1);
@@ -76,12 +81,14 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
             case Autoload.Area.Centar:
                 {
                     var p = centarPut.Instantiate() as Node3D;
-                        p.Scale = new Vector3(1, 1, 1.001f);
+                        p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
+                        else
+                            moveFloorUp = true;
                         var w = centarWalls[r.Next(centarWalls.Count())].Instantiate() as Node3D;
                     var w2 = centarWalls[r.Next(centarWalls.Count())].Instantiate() as Node3D;
 
@@ -94,12 +101,14 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
             case Autoload.Area.Sajam: //BROKEN :(
                     {
                         var p = sajamPut.Instantiate() as Node3D;
-                        p.Scale = new Vector3(1, 1, 1.001f);
+                        p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
+                        else
+                            moveFloorUp = true;
                         foreach (var t in sajamOgrade)
                         {
                             wholeSeg.AddChild(t.Instantiate() as Node3D);

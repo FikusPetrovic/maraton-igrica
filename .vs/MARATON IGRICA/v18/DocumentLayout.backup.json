@@ -3,6 +3,14 @@
   "WorkspaceRootPath": "C:\\Godot Projects\\maraton-igrica\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\ingame\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\ingame\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\ingame\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\ingame\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\ingame\\npcspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\ingame\\npcspawner.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -39,14 +47,6 @@
       "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\power ups\\adrenalin.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\ingame\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\ingame\\npc.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\ingame\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\ingame\\player.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|c:\\godot projects\\maraton-igrica\\skripte\\gui\\powerupdraft.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{53228C66-45B5-47FE-9A08-AD4ABA1E51B6}|Maraton Igrica.csproj|solutionrelative:skripte\\gui\\powerupdraft.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -70,11 +70,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 5,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 6,
               "Title": "Pistaljka.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Power ups\\Pistaljka.cs",
               "RelativeDocumentMoniker": "Skripte\\Power ups\\Pistaljka.cs",
@@ -83,12 +83,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T22:32:13.278Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 7,
               "Title": "Bandazer.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Power ups\\Bandazer.cs",
               "RelativeDocumentMoniker": "Skripte\\Power ups\\Bandazer.cs",
@@ -97,12 +96,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T22:32:12.661Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 9,
               "Title": "Leaderboard.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\GUI\\Leaderboard.cs",
               "RelativeDocumentMoniker": "Skripte\\GUI\\Leaderboard.cs",
@@ -111,18 +109,17 @@
               "ViewState": "AgIAABYAAAAAAAAAAAAgwAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T22:32:04.677Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 0,
               "Title": "Npc.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Npc.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\Npc.cs",
               "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Npc.cs",
               "RelativeToolTip": "Skripte\\InGame\\Npc.cs",
-              "ViewState": "AgIAAGgAAAAAAAAAAAAAACIAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAABMAAAAAAAAAAAAYwBsAAAA3AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T19:41:15.029Z",
               "EditorCaption": "",
@@ -130,7 +127,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "Adrenalin.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\Power ups\\Adrenalin.cs",
               "RelativeDocumentMoniker": "Skripte\\Power ups\\Adrenalin.cs",
@@ -139,12 +136,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T21:52:57.763Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 2,
               "Title": "NpcSpawner.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\NpcSpawner.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\NpcSpawner.cs",
@@ -158,13 +154,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 1,
               "Title": "Player.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Player.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\Player.cs",
               "ToolTip": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Player.cs",
               "RelativeToolTip": "Skripte\\InGame\\Player.cs",
-              "ViewState": "AgIAADUAAAAAAAAAAAAiwJ8BAABBAAAAAAAAAA==",
+              "ViewState": "AgIAAHMAAAAAAAAAAAAowJ8BAABBAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-06T14:39:05.714Z",
               "EditorCaption": "",
@@ -181,12 +177,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAC0AAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T19:09:18.284Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 5,
               "Title": "Environment.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Environment.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\Environment.cs",
@@ -195,12 +190,11 @@
               "ViewState": "AgIAAAUAAAAAAAAAAAAAALcAAAArAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T14:20:51.706Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 4,
               "Title": "EndCutscene.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\EndCutscene.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\EndCutscene.cs",
@@ -209,12 +203,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABgAAABIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T17:40:26.674Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 3,
               "Title": "Autoload.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\Autoload.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\Autoload.cs",
@@ -223,7 +216,6 @@
               "ViewState": "AgIAADEAAAAAAAAAAAAcwDMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T14:23:36.018Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -237,7 +229,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAsAAAAlAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T19:09:12.869Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -251,12 +242,11 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAAdAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T14:24:36.702Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 8,
               "Title": "StartCutscene.cs",
               "DocumentMoniker": "C:\\Godot Projects\\maraton-igrica\\Skripte\\InGame\\StartCutscene.cs",
               "RelativeDocumentMoniker": "Skripte\\InGame\\StartCutscene.cs",
@@ -265,7 +255,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAgwAYAAAAWAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T17:41:15.133Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -279,7 +268,6 @@
               "ViewState": "AgIAAAMAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-12-07T14:32:52.636Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             }
           ]

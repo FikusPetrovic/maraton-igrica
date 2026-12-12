@@ -46,15 +46,14 @@ public partial class PowerupDraft : Control
     }
 
     public void ShowDraft()
-	{
-        (FindChild("AudioStreamPlayer") as AudioStreamPlayer).Play();
+    {
         var playerPowerups = new List<PowerupBase>(Player.instance.PowerUps);
         playerPowerups.RemoveAll(item => item != null && item.maxLevel == item.currentLevel);
-
         if (Player.instance.PowerUps.Count == 3 && playerPowerups.Count == 0) //POWERUP CAP
         {
             return;
         }
+        (FindChild("AudioStreamPlayer") as AudioStreamPlayer).Play();
         Show();
         GetTree().Paused = true;
         hidethis.Hide();
@@ -102,6 +101,7 @@ public partial class PowerupDraft : Control
 
     public void PickDraft(PowerupBase power, bool owned)
     {
+        (FindChild("AudioStreamPlayer") as AudioStreamPlayer).Stop();
         GetTree().Paused = false;
         hidethis.Show();
         if (owned)

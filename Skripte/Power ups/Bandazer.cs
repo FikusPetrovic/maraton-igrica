@@ -4,5 +4,6 @@ using System;
 [GlobalClass]
 public partial class Bandazer : PowerupBase
 {
-    public static float[] speedUponCrashBoost = [1f, 1.5f, 2f];
+    public static float[] speedUponCrashMultiplier = [0.9f, 0.9f, 0.9f];
+    public static float[] cooldown = [30f, 25f, 20f];
 }

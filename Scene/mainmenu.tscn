@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://ctoupuiov3j3l" path="res://Teksture/GUI/menus/IZADJI(1).png" id="3_as2tk"]
 [ext_resource type="Texture2D" uid="uid://deyg23r6dexi1" path="res://Teksture/GUI/menus/igraj.png" id="4_gdgxt"]
 [ext_resource type="Texture2D" uid="uid://568jhnvsll5y" path="res://Teksture/GUI/beogradskimaratonaclogo.png" id="5_tafl8"]
-[ext_resource type="Texture2D" uid="uid://c3i74gm788uke" path="res://Teksture/GUI/bg.jpg" id="6_4aexr"]
 [ext_resource type="Texture2D" uid="uid://ryxjgl4ilqno" path="res://Teksture/GUI/menus/yavrsi(1).png" id="6_as2tk"]
 [ext_resource type="Texture2D" uid="uid://dgtyjx5cix4h4" path="res://Teksture/GUI/menus/kreni.png" id="7_gdgxt"]
 [ext_resource type="Texture2D" uid="uid://dfs6sgxdqh053" path="res://Teksture/GUI/skinikonice/MainM_Ikonica.png" id="7_qnf1y"]
@@ -21,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://bap8mqeybfr50" path="res://Teksture/GUI/skinikonice/Hamlet_Ikonica.png" id="12_ycfrx"]
 [ext_resource type="Texture2D" uid="uid://b5ewawiqox6uu" path="res://Teksture/GUI/skinikonice/Klaudije_Ikonica.png" id="13_ag0hi"]
 [ext_resource type="Texture2D" uid="uid://qlboudnniqu2" path="res://Teksture/GUI/skinikonice/Marble_Ikonica.png" id="14_nxs3b"]
+[ext_resource type="Texture2D" uid="uid://tkeoi0obu6sd" path="res://Teksture/GUI/Spomenik-Pobednik-scaled-953417947.jpg" id="22_g2g44"]
 [ext_resource type="AudioStream" uid="uid://c2p3lq38tvkcl" path="res://ZVUCI/click_menu.wav" id="22_nxs3b"]
 [ext_resource type="AudioStream" uid="uid://dqjvlq87ccvhs" path="res://ZVUCI/Adventures-in-Suburbia.mp3" id="23_g2g44"]
 
@@ -320,10 +320,10 @@ expand_icon = true
 
 [node name="BACK" type="Button" parent="GUI/startPage" unique_id=525744207]
 layout_mode = 0
-offset_left = 792.0
-offset_top = 856.0
-offset_right = 1276.0
-offset_bottom = 1001.0
+offset_left = 724.0
+offset_top = 842.0
+offset_right = 1208.0
+offset_bottom = 987.0
 flat = true
 expand_icon = true
 
@@ -365,7 +365,7 @@ scale = Vector2(2, 2)
 texture = ExtResource("2_ebm2f")
 
 [node name="Nazad" type="Sprite2D" parent="GUI/startPage" unique_id=102662246]
-position = Vector2(1048, 928)
+position = Vector2(980, 914)
 scale = Vector2(2, 2)
 texture = ExtResource("8_87pbh")
 
@@ -436,13 +436,23 @@ stream = ExtResource("22_nxs3b")
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1465613824]
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=818797685]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.14199042, -6.7578125)
-texture = ExtResource("6_4aexr")
+transform = Transform3D(1.03, 0, 0, 0, 1.03, 0, 0, 0, 1.03, 1.155, -0.403, -6.758)
+texture = ExtResource("22_g2g44")
 
 [node name="AdventuresInSuburbia" type="AudioStreamPlayer" parent="." unique_id=1441089770]
 stream = ExtResource("23_g2g44")
 volume_db = -8.0
 autoplay = true
+
+[node name="Control" type="ColorRect" parent="." unique_id=696400472]
+top_level = true
+anchors_preset = -1
+anchor_bottom = 0.019000001
+offset_left = 53.0
+offset_top = 195.0
+offset_right = 559.0
+offset_bottom = 813.48
+color = Color(18.892157, 18.892157, 18.892157, 0)
 
 [connection signal="pressed" from="GUI/MainPage/START" to="GUI" method="ChangeToStartGame"]
 [connection signal="pressed" from="GUI/MainPage/SKIN" to="GUI" method="ChangeToSkin"]
@@ -456,3 +466,5 @@ autoplay = true
 [connection signal="pressed" from="GUI/startPage/Polumaraton" to="GUI" method="SelectPolumaraton"]
 [connection signal="pressed" from="GUI/startPage/Maraton" to="GUI" method="SelectMaraton"]
 [connection signal="pressed" from="GUI/startPage/Beskonacno" to="GUI" method="SelectEndless"]
+[connection signal="mouse_entered" from="Control" to="GUI" method="doRotate"]
+[connection signal="mouse_exited" from="Control" to="GUI" method="dontRotate"]

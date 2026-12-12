@@ -18,7 +18,7 @@ public partial class EndCutscene : Node3D
         if (Autoload.Instance.runLength != Autoload.RunLength.Endless)
         { 
             (FindChild("TIME") as Label).Text = (Autoload.Instance.runTimeSeconds / 60).ToString()
-                + ":" + (Autoload.Instance.runTimeSeconds % 60).ToString(); 
+                + ":" + (Autoload.Instance.runTimeSeconds % 60 < 10 ? "0" : "") + (Autoload.Instance.runTimeSeconds % 60).ToString(); 
         }
         else
         {

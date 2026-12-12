@@ -31,7 +31,11 @@ public partial class StartCutscene : Node3D
 
 	// Called every frame. 'delta' is the elapsed time since the previous frame.
 	public override void _Process(double delta)
-	{
+    {
+        if (Input.IsActionJustPressed("ui_cancel"))
+            GetTree().ChangeSceneToFile("res://Scene/testScena.tscn");
+
+
         runLeft -= delta;
         if (runLeft <= 2 && animPlayer.CurrentAnimation == "NiskiStart_Idle")
         {
@@ -66,6 +70,8 @@ public partial class StartCutscene : Node3D
     {
         GetTree().ChangeSceneToFile("res://Scene/mainmenu.tscn");
     }
+
+    
 
     private void SetupSkinmodel()
     {
