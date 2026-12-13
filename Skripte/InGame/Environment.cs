@@ -17,7 +17,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
             p.Scale = new Vector3(1, 1, 1.1f);
             if (moveFloorUp)
             {
-                p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
+                p.Position = new Vector3(p.Position.X+0.01f, p.Position.Y + 0.01f, p.Position.Z);
                 moveFloorUp = false;
             }
             else
@@ -36,7 +36,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
                         p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X + 0.01f, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
                         else
@@ -55,7 +55,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
                         p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X + 0.01f, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
                         else
@@ -84,7 +84,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
                         p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X + 0.01f, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
                         else
@@ -104,7 +104,7 @@ using Godot; using MaratonIgrica.Skripte; using System; using System.Linq;
                         p.Scale = new Vector3(1, 1, 1.1f);
                         if (moveFloorUp)
                         {
-                            p.Position = new Vector3(p.Position.X, p.Position.Y + 0.01f, p.Position.Z);
+                            p.Position = new Vector3(p.Position.X + 0.01f, p.Position.Y + 0.01f, p.Position.Z);
                             moveFloorUp = false;
                         }
                         else

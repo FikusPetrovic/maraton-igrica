@@ -23,8 +23,8 @@ public partial class EndCutscene : Node3D
         else
         {
             (FindChild("Tvoje vreme") as Label).Text = "TVOJA DISTANCA";
-            (FindChild("TIME") as Label).Text = (Autoload.Instance.highscoreendl / 1000).ToString() +
-            "." + (Autoload.Instance.highscoreendl % 1000).ToString() + "km";
+            (FindChild("TIME") as Label).Text = (Autoload.Instance.runTimeSeconds / 1000).ToString() +
+            "." + (Autoload.Instance.runTimeSeconds % 1000).ToString() + "km";
         }
     }
 

@@ -17,10 +17,8 @@
 [ext_resource type="PackedScene" uid="uid://cookaerkdl7hy" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_3.fbx" id="7_ls8gx"]
 [ext_resource type="PackedScene" uid="uid://sjor5ooib717" path="res://Modeli/SegmentiMapeModeli/nbg/NBG_Bandere_1.fbx" id="7_oj4bw"]
 [ext_resource type="Script" uid="uid://bj4sxmojwh6yy" path="res://Skripte/GUI/PowerupDraft.cs" id="7_svmyc"]
-[ext_resource type="Texture2D" uid="uid://bvks2ht7p1v4w" path="res://Teksture/Power Up Icons/pistaljka.png" id="7_wb0w3"]
 [ext_resource type="PackedScene" uid="uid://bpxlc53tcl71o" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_4.fbx" id="8_3444r"]
 [ext_resource type="PackedScene" uid="uid://dvirnethrr4ph" path="res://Modeli/Skinovi/NPC_Male_3_Export.glb" id="8_aaoif"]
-[ext_resource type="Texture2D" uid="uid://b7ow0q0rf20od" path="res://Teksture/Power Up Icons/skoka.png" id="8_j2cb6"]
 [ext_resource type="PackedScene" uid="uid://bktckxy82gcci" path="res://Modeli/SegmentiMapeModeli/nbg/NBG_Klupe_1.fbx" id="8_wa54f"]
 [ext_resource type="Resource" uid="uid://cv6yy1jt02jdv" path="res://PowerupResources/AdrenalinPowerup.tres" id="9_bh7xs"]
 [ext_resource type="PackedScene" uid="uid://fg7wguqvne0v" path="res://Modeli/SegmentiMapeModeli/Centar/Centar_Segment_Light1.fbx" id="9_hgq3w"]
@@ -43,6 +41,8 @@
 [ext_resource type="PackedScene" uid="uid://d1yvajnqegbr0" path="res://Modeli/SegmentiMapeModeli/kalis/Kalis_Reka.fbx" id="25_xkdo2"]
 [ext_resource type="PackedScene" uid="uid://io0re6vkskix" path="res://Modeli/SegmentiMapeModeli/kalis/Kalis_Put_Reka.fbx" id="26_iknxo"]
 [ext_resource type="PackedScene" uid="uid://bhvc1nqg83pk8" path="res://Modeli/SegmentiMapeModeli/kalis/Kalis_Put.fbx" id="27_u7xai"]
+[ext_resource type="Texture2D" uid="uid://ef45ki57xtq1" path="res://Teksture/Power Up Icons/skokaFON.png" id="32_rsdai"]
+[ext_resource type="Texture2D" uid="uid://5qgblpxe72yb" path="res://Teksture/Power Up Icons/pistaljkaFON.png" id="33_t0cfa"]
 [ext_resource type="FontFile" uid="uid://d2l54l5rfunwm" path="res://Teksture/GUI/BetterVCR 25.09.ttf" id="38_ejuoj"]
 [ext_resource type="Texture2D" uid="uid://hvvc3vj8ef30" path="res://Teksture/GUI/menus/hart.png" id="39_ejuoj"]
 [ext_resource type="AudioStream" uid="uid://cemts3yss820i" path="res://ZVUCI/Puddle-Jumping_Looping.mp3" id="41_e4bnm"]
@@ -262,10 +262,10 @@ tracks/1/path = NodePath(".:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
-"times": PackedFloat32Array(-0.033333335, 0.06666666, 1.7666667, 4.056667),
+"times": PackedFloat32Array(0, 0.06666666, 1.7666667, 1.9666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
-"values": [Vector2(16, 208), Vector2(25.585, 174.6), Vector2(25.585, 174.6), Vector2(16, 208)]
+"values": [Vector2(32.08, 208), Vector2(25.585, 174.6), Vector2(25.585, 174.6), Vector2(32, 208)]
 }
 tracks/2/type = "value"
 tracks/2/imported = false
@@ -274,7 +274,7 @@ tracks/2/path = NodePath(".:scale")
 tracks/2/interp = 1
 tracks/2/loop_wrap = true
 tracks/2/keys = {
-"times": PackedFloat32Array(-0.033333335, 0.06666666, 1.7666667, 4.056667),
+"times": PackedFloat32Array(0, 0.06666666, 1.7666667, 1.9666667),
 "transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 0,
 "values": [Vector2(1, 1), Vector2(1.8, 1.8), Vector2(1.8, 1.8), Vector2(1, 1)]
@@ -330,13 +330,15 @@ _data = {
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1474271560]
 transform = Transform3D(-4.3253355e-08, 0.6770715, -0.7359173, -6.3113e-09, 0.7359173, 0.6770715, 1, 3.393021e-08, -2.7557693e-08, -2.6298325, 7.2601085, 2.8280401e-06)
 
-[node name="Player" parent="." unique_id=1441725868 node_paths=PackedStringArray("pauseMenu", "distProgressTex", "koraci", "powerupIcons", "endlessHearts") instance=ExtResource("1_k4uj8")]
+[node name="Player" parent="." unique_id=1441725868 node_paths=PackedStringArray("pauseMenu", "distProgressTex", "koraci", "powerupIcons", "endlessHearts", "pistaljkaMobileButton", "skokMobileButton") instance=ExtResource("1_k4uj8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
 pauseMenu = NodePath("../PauseMenu")
 distProgressTex = NodePath("../DistanceProgress")
 koraci = []
 powerupIcons = [NodePath("../PowerupList/PowerupIcon"), NodePath("../PowerupList/PowerupIcon2"), NodePath("../PowerupList/PowerupIcon3")]
 endlessHearts = [NodePath("../Control/Icon5"), NodePath("../Control/Icon4"), NodePath("../Control/Icon3"), NodePath("../Control/Icon2"), NodePath("../Control/Icon")]
+pistaljkaMobileButton = NodePath("../MobileControls/Pist")
+skokMobileButton = NodePath("../MobileControls/Skok")
 
 [node name="NPCSpawner" type="Node" parent="." unique_id=392520695]
 script = ExtResource("2_hymrb")
@@ -386,7 +388,6 @@ sajamOgrade = Array[PackedScene]([ExtResource("21_hgq3w"), ExtResource("22_w50u2
 sajamPut = SubResource("PackedScene_w50u2")
 
 [node name="MobileControls" type="Control" parent="." unique_id=787453388]
-visible = false
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
@@ -415,39 +416,38 @@ flat = true
 
 [node name="Skok" type="Button" parent="MobileControls" unique_id=207095385]
 layout_mode = 0
-offset_left = 1538.0
-offset_top = 30.0
-offset_right = 1874.0
-offset_bottom = 352.0
+offset_left = 1504.0
+offset_top = 32.0
+offset_right = 1824.0
+offset_bottom = 370.0
 focus_mode = 0
 flat = true
 
 [node name="TextureRect" type="TextureRect" parent="MobileControls/Skok" unique_id=562434893]
 layout_mode = 0
-offset_left = 7.000024
-offset_top = -4.0
-offset_right = 71.00002
-offset_bottom = 60.0
+offset_left = 2.3841858e-05
+offset_right = 64.00002
+offset_bottom = 64.0
 scale = Vector2(5, 5)
-texture = ExtResource("8_j2cb6")
+texture = ExtResource("32_rsdai")
 
 [node name="Pist" type="Button" parent="MobileControls" unique_id=207106464]
 layout_mode = 0
-offset_left = 49.0
-offset_top = 27.0
-offset_right = 385.0
-offset_bottom = 349.0
+offset_left = 128.0
+offset_top = 32.0
+offset_right = 464.0
+offset_bottom = 354.0
 focus_mode = 0
 flat = true
 
 [node name="TextureRect" type="TextureRect" parent="MobileControls/Pist" unique_id=1604293271]
 layout_mode = 0
-offset_left = 13.000015
-offset_top = 12.999999
-offset_right = 77.000015
-offset_bottom = 77.0
+offset_left = -1.0
+offset_top = -3.0
+offset_right = 63.000008
+offset_bottom = 61.0
 scale = Vector2(5, 5)
-texture = ExtResource("7_wb0w3")
+texture = ExtResource("33_t0cfa")
 
 [node name="KmSplashtext" type="Label" parent="." unique_id=1475432063]
 anchors_preset = -1
@@ -457,9 +457,9 @@ anchor_right = 0.004
 anchor_bottom = 0.33600003
 offset_left = 8.32
 offset_top = -154.88004
-offset_right = 107.944756
-offset_bottom = 3.1214294
-text = "1km"
+offset_right = 107.944725
+offset_bottom = 3.1212769
+text = "0km"
 label_settings = SubResource("LabelSettings_iknxo")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="KmSplashtext" unique_id=1893701566]
@@ -467,7 +467,6 @@ libraries/ = SubResource("AnimationLibrary_5e6iq")
 
 [node name="PowerupDraft" type="Control" parent="." unique_id=1493820010 node_paths=PackedStringArray("draftBackgroundTextures", "hidethis")]
 process_mode = 2
-visible = false
 texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
@@ -596,7 +595,6 @@ offset_right = 344.0
 offset_bottom = 64.0
 
 [node name="Control" type="Control" parent="." unique_id=2069868008]
-visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_left = -210.0
@@ -665,6 +663,7 @@ offset_top = 256.0
 offset_right = 33.0
 offset_bottom = 257.0
 scale = Vector2(60, 512)
+mouse_filter = 2
 step = 0.05
 fill_mode = 3
 texture_under = ExtResource("49_iknxo")
@@ -675,7 +674,7 @@ tint_progress = Color(0.40703458, 0.69219786, 0.8595242, 1)
 [node name="StopwatchText" type="Label" parent="." unique_id=1852698772]
 offset_left = 16.0
 offset_top = 768.0
-offset_right = 821.0
+offset_right = 224.0
 offset_bottom = 926.0
 text = "8:12"
 label_settings = SubResource("LabelSettings_iknxo")

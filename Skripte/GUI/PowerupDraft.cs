@@ -11,6 +11,7 @@ public partial class PowerupDraft : Control
     public DraftButton[] draftButtons = new DraftButton[3];
     [Export] public TextureRect[] draftBackgroundTextures = new TextureRect[3];
     [Export] public Control hidethis;
+    public bool drafting = false;
 
     private Random r = new Random();
 
@@ -21,6 +22,14 @@ public partial class PowerupDraft : Control
 
         foreach (PowerupBase powerUp in preloadedPowerUps)
         {
+            if (OS.GetName() == "Android")
+            {
+                if (powerUp.DisplayName == "Pistaljka")
+                    powerUp.Icon = GD.Load<Texture2D>("res://Teksture/Power Up Icons/pistaljkaFON.png");
+                if (powerUp.DisplayName == "Skok")
+                    powerUp.Icon = GD.Load<Texture2D>("res://Teksture/Power Up Icons/skokaFON.png");
+            }
+
             if (powerUp != null)
             {
                 NewPowerUps.Add(powerUp);
@@ -67,6 +76,7 @@ public partial class PowerupDraft : Control
             var rn = r.Next(playerPowerups.Count);
             draftButtons[j].PutPowerup(playerPowerups[rn]);
             draftButtons[j].alreadyOwned = true;
+            draftButtons[j].rednibroj = j;
             playerPowerups.RemoveAt(rn);
             j++;
         }
@@ -86,6 +96,7 @@ public partial class PowerupDraft : Control
                 currentPowerupPool[rn].currentLevel = 0;
                 draftButtons[j].PutPowerup(currentPowerupPool[rn]);
                 draftButtons[j].alreadyOwned = false;
+                draftButtons[j].rednibroj = j;
                 currentPowerupPool.RemoveAt(rn);
             }
             j++;
@@ -97,10 +108,12 @@ public partial class PowerupDraft : Control
             else
                 draftBackgroundTextures[i].Hide();
         }
+        drafting = true;
     }
 
     public void PickDraft(PowerupBase power, bool owned)
     {
+        drafting = false;
         (FindChild("AudioStreamPlayer") as AudioStreamPlayer).Stop();
         GetTree().Paused = false;
         hidethis.Show();

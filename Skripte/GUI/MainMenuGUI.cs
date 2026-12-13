@@ -70,12 +70,24 @@ public partial class MainMenuGUI : Control
             SelectSkin(Autoload.Instance.SkinPath);
         _yaw = model.Rotation.Y;
 
-        poluHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorepolu / 60).ToString()
+        if (Autoload.Instance.highscorepolu != 0)
+            poluHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorepolu / 60).ToString()
             + ":" + (Autoload.Instance.highscorepolu % 60).ToString();
-        maraHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorefull / 60).ToString()
+        else
+            poluHighscore.Text = "21km, ~4 min";
+
+        if (Autoload.Instance.highscorefull != 0)
+            maraHighscore.Text = "Najbrže vreme: " + (Autoload.Instance.highscorefull / 60).ToString()
             + ":" + (Autoload.Instance.highscorefull % 60).ToString();
+        else
+            maraHighscore.Text = "42km, ~7 min";
+
+
+        if (Autoload.Instance.highscoreendl != 0)
         endHighscore.Text = "Najdalje: " + (Autoload.Instance.highscoreendl/1000).ToString() +
             "." + (Autoload.Instance.highscoreendl % 1000).ToString() + "km";
+        else
+            endHighscore.Text = "5 života";
     }
 
     public void SelectSkin(string path)

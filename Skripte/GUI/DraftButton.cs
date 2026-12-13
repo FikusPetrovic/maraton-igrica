@@ -5,14 +5,19 @@ public partial class DraftButton : Button
 {
 	public PowerupBase powerup;
 	public bool alreadyOwned = false;
+    public int rednibroj;
 
     public override void _Ready()
     {
-
         Pressed += PickThis;
     }
+    public override void _Process(double delta)
+    {
+        if (PowerupDraft.instance.drafting && Input.IsActionJustPressed((rednibroj+1).ToString()))
+            PickThis();
+    }
 
-	public void PutPowerup(PowerupBase p)
+    public void PutPowerup(PowerupBase p)
 	{
 		powerup = p;
 		(FindChild("Name") as Label).Text = powerup.DisplayName;

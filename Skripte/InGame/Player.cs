@@ -67,6 +67,8 @@ public partial class Player : CharacterBody3D
     [Export] private PowerupIcon[] powerupIcons = new PowerupIcon[3];
     [Export] private TextureRect[] endlessHearts = new TextureRect[5];
     [Export] private bool DEBUG = false;
+    [Export] private Control pistaljkaMobileButton;
+    [Export] private Control skokMobileButton;
 
     public bool justPaused = false;
 
@@ -197,6 +199,7 @@ public partial class Player : CharacterBody3D
             animPlayer.Play("Skoka_End");
             globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
             EmitSignal(SignalName.GlobalSpeedChanged, globalSpeed);
+            skokMobileButton.Show();
         }
 
         globalSpeed = baseGlobalSpeed + additionalSpeedFromAdrenaline + skokSpeed;
@@ -450,6 +453,7 @@ public partial class Player : CharacterBody3D
             skokSpeed = PowerUps.OfType<Skok>().FirstOrDefault().GetAdequateBoost();
             animPlayer.Play("Skoka_Start");
             (FindChild("Skoka") as AudioStreamPlayer).Play();
+            skokMobileButton.Hide();
         }
     }
 
@@ -462,13 +466,14 @@ public partial class Player : CharacterBody3D
             (FindChild("Pistaljka") as AudioStreamPlayer).Play();
             NpcSpawner.Instance.Pistaljka(p.currentLevel);
             p.guiIcon.Modulate = Colors.DimGray;
-            
+            pistaljkaMobileButton.Hide();
         }
 	}
 
     private void PistaljkaSpriteShow()
     {
         PowerUps.OfType<Pistaljka>().FirstOrDefault().guiIcon.Modulate = Colors.White;
+        pistaljkaMobileButton.Show();
     }
     private void BandazerSpriteShow()
     {
